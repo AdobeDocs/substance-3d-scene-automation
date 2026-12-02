@@ -4,18 +4,6 @@ Substance3d Release Notes
 1.10.0 (2026/11/27)
 +++++
 
-Breaking Changes
----------------
-- [Material] The legacy ``rotation`` argument in ``material.set_triplanar_transform()`` is deprecated and will be removed in a future release
-- [Scene] Parameters of type ``StageHandler`` / ``PrimHandler`` were renamed after their type: ``scene`` -> ``stage_handler``, ``object`` -> ``prim_handler``, ``objects`` -> ``prim_handlers``, and ``default_object`` -> ``target``. Affected functions: ``scene.save()``, ``scene.set_upaxis()``, ``scene.set_default()``, ``scene.get_default()``, ``scene.delete()``, ``scene.set_visibility()``, ``scene.local_to_reference()``, ``scene.add_reference()`` and ``material.create_from_reference()``. Positional calls are unaffected; calls using the old keyword names now raise ``TypeError``. Set ``SBS3D_DEPRECATED_FEATURES`` to restore the old keyword names, each call then emits a deprecation warning
-- [Utility] ``utility.session_editing()``, ``utility.calculate_bbox()``, ``utility.calculate_bbox_midpoint()`` and ``utility.bbox_info()`` follow the same renaming (``scn``/``scene`` -> ``stage_handler``, ``objects`` -> ``prim_handlers``), with the same ``SBS3D_DEPRECATED_FEATURES`` fallback
-- [Image] With the OpenImageIO 3.1.14 upgrade, ``image.color_space()`` can return a configured alias (e.g. ``srgb_rec709_scene``) instead of ``"sRGB"``. Comparing the result with ``==`` may fail, use ``image.are_color_spaces_equivalent()`` instead
-- [Mesh Processing] The class-based ``*Op`` operators and ``mesh_processing.process()`` are kept for backward compatibility but are superseded by the new direct functions (see Added) and will be deprecated and removed in a future release
-
-General
--------
-- [General] SSCA now ships directly in Developer Sandbox software
-
 Added
 -----
 
