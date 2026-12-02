@@ -26,3 +26,11 @@ Module contents
    :members:
    :undoc-members:
    :show-inheritance:
+   :exclude-members: DEFAULT_TIMECODE
+
+.. py:data:: DEFAULT_TIMECODE
+   :type: float
+
+   Timecode used when an API call does not specify one.
+   Defaults to ``Usd.TimeCode.Default().GetValue()``. Override it with the
+   ``SBS3D_DEFAULT_TIMECODE`` environment variable.

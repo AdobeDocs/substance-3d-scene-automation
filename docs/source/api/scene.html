@@ -51,6 +51,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.AVAILABLE_OBJECT_TYPES"><code class="docutils literal notranslate"><span class="pre">AVAILABLE_OBJECT_TYPES</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.new"><code class="docutils literal notranslate"><span class="pre">new()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.load"><code class="docutils literal notranslate"><span class="pre">load()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.convert_legacy"><code class="docutils literal notranslate"><span class="pre">convert_legacy()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.save"><code class="docutils literal notranslate"><span class="pre">save()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.add_layer"><code class="docutils literal notranslate"><span class="pre">add_layer()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.scene.scene.add_reference"><code class="docutils literal notranslate"><span class="pre">add_reference()</span></code></a></li>
@@ -68,6 +69,7 @@
 <li class="toctree-l1"><a class="reference internal" href="branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -82,6 +84,9 @@
 <li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -198,6 +203,26 @@ Warning this can lead to conflicts if you use a scene more than once as a base, 
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.scene.scene.convert_legacy">
+<span class="sig-name descname"><span class="pre">convert_legacy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.scene.scene.convert_legacy" title="Link to this definition"></a></dt>
+<dd><p>Convert a legacy Adobe Dimension (.dn) or Stager 3 (.ssg) document into a new project.</p>
+<p>Unlike <cite>load</cite>, which opens the file as a raw stage, this runs the dn_ssg_import converter:
+materials become OpenPBR project assets and the project records an <cite>importSource</cite> marker.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<em>str</em><em> | </em><em>Path</em>) – path to the legacy document</p></li>
+<li><p><strong>kwargs</strong> – dn_ssg plugin read arguments, see <cite>utility.get_plugins_sdfmetadata()</cite></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a tuple of the new in-memory project <cite>.class StageHandler</cite> and its
+<cite>substance3d.usd.dn_ssg_import.ImportReport</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.scene.scene.save">
 <span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.scene.scene.save" title="Link to this definition"></a></dt>
 <dd><p>Save the given scene into a valid file
@@ -205,7 +230,7 @@ if filename is given the scene will be written here otherwise the value of scene
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The scene to be saved on file</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The stage to be saved on file</p></li>
 <li><p><strong>filename</strong> (<em>str</em><em> | </em><em>Path</em><em> | </em><em>None</em>) – a valid file path</p></li>
 <li><p><strong>flat</strong> (<em>bool</em>) – if flat is True, the scene will be saved with all references or layers into the same file,
 There will be no more references to other files</p></li>
@@ -236,7 +261,7 @@ To add an asset into a scene it’s more convenient to use a reference with <cit
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>StageHandler</em>) – The scene on which the layer will be added</p></li>
+<li><p><strong>parent</strong> (<em>StageHandler</em>) – The stage on which the layer will be added</p></li>
 <li><p><strong>filename</strong> (<em>str</em><em> | </em><em>Path</em>) – A valid file path, supported extensions: <cite>.ALLOWED_EXTENSIONS</cite></p></li>
 <li><p><strong>kwargs</strong> – Give plugin specific arguments, call <cite>utility.get_plugins_sdfmetadata()</cite> to get more info</p></li>
 </ul>
@@ -249,7 +274,7 @@ To add an asset into a scene it’s more convenient to use a reference with <cit
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.scene.scene.add_reference">
-<span class="sig-name descname"><span class="pre">add_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_to_scene_unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjust_orientation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.scene.scene.add_reference" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">add_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_to_scene_unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjust_orientation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">instanceable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.scene.scene.add_reference" title="Link to this definition"></a></dt>
 <dd><dl class="simple">
 <dt>Reference an object and all its descendants under the given object. By default the object will be selected</dt><dd><p>accordingly to the file’s default object (defaultPrim) value. Add a reference is commonly used to add an
 asset to the given scene. As opposed to a layer, a reference allows to add the same asset multiple times by
@@ -259,7 +284,7 @@ referencing it under different objects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>PrimHandler</em>) – The object on which the default file referenced object and its descendants will be added.</p></li>
+<li><p><strong>parent</strong> (<em>PrimHandler</em>) – The prim on which the default file referenced prim and its descendants will be added.</p></li>
 <li><p><strong>filename</strong> (<em>str</em><em> | </em><em>Path</em>) – A valid file path, supported extensions: <cite>.ALLOWED_EXTENSIONS</cite></p></li>
 <li><p><strong>target</strong> (<em>str</em><em> | </em><em>None</em>) – Path of the root-level prim to reference within <cite>filename</cite>,
 overriding the file’s authored defaultPrim. Named without a <cite>path</cite>/<cite>filename</cite>
@@ -267,11 +292,18 @@ substring so <cite>filename_args_as_path_deco</cite> does not coerce this SDF pa
 filesystem <cite>Path</cite> (which mangles separators on Windows).</p></li>
 <li><p><strong>scale_to_scene_unit</strong> (<em>bool</em>) – if True the referenced layer will be scaled to fit the parent scene unit</p></li>
 <li><p><strong>adjust_orientation</strong> (<em>bool</em>) – if True the referenced layer will be oriented accordingly to the scene up axis</p></li>
+<li><p><strong>instanceable</strong> (<em>bool</em><em> | </em><em>None</em>) – Optional instanceable opinion authored on parent.
+None preserves the existing state; True enables instancing;
+False explicitly disables it. Applies to the parent’s entire
+reference composition, not to an individual reference.</p></li>
 <li><p><strong>kwargs</strong> – Give plugin specific arguments, call <cite>utility.get_plugins_sdfmetadata()</cite> to get more info</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>PrimHandler</em></p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The given parent PrimHandler.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>PrimHandler</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -283,7 +315,7 @@ filesystem <cite>Path</cite> (which mangles separators on Windows).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>PrimHandler</em>) – The object where the search begins</p></li>
+<li><p><strong>parent</strong> (<em>PrimHandler</em>) – The prim where the search begins</p></li>
 <li><p><strong>previous_reference_filename</strong> (<em>str</em><em> | </em><em>Path</em>) – The reference to be replaced</p></li>
 <li><p><strong>new_reference_filename</strong> (<em>str</em><em> | </em><em>Path</em>) – The new reference which will be replaced the previous_reference, must exist and valid</p></li>
 <li><p><strong>recursive</strong> (<em>bool</em>) – If True, iterates through all children to apply the replacement. Defaults to True.</p></li>
@@ -302,8 +334,8 @@ filesystem <cite>Path</cite> (which mangles separators on Windows).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the scene object  to set the value</p></li>
-<li><p><strong>upaxis</strong> (<em>str</em>) – the upaxis value must X, Y or Z</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the stage to set the value</p></li>
+<li><p><strong>upaxis</strong> (<em>str</em>) – the upaxis value, Y or Z (case-insensitive)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -322,8 +354,8 @@ filesystem <cite>Path</cite> (which mangles separators on Windows).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the scene object to set the value</p></li>
-<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – An object <cite>class .PrimHandler</cite>, this object must be at the root of the scene (without parent)</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the stage to set the value</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – A prim, which must be at the root of the stage (without parent)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -341,7 +373,7 @@ filesystem <cite>Path</cite> (which mangles separators on Windows).</p></li>
 <dd><p>Get scene’s default prim as PrimHandler obejct</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the scene object with a defaultPrim</p>
+<dd class="field-odd"><p><strong>stage_handler</strong> (<em>StageHandler</em>) – the stage with a defaultPrim</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><cite>class .PrimHandler</cite> | None</p>
@@ -404,7 +436,7 @@ objects are in variants or with opinions from different targets</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The scene the prims belong to</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The stage the prims belong to</p></li>
 <li><p><strong>prim_handlers</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>PrimHandler</em>) – The primHandlers to be deleted</p></li>
 </ul>
 </dd>
@@ -418,7 +450,7 @@ objects are in variants or with opinions from different targets</p></li>
 Textures are exported in a ‘dependencies’ folder next to the scene path.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em>) – A PrimHandler object with references in it</p>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em>) – A prim with references in it</p>
 </dd>
 </dl>
 </dd></dl>

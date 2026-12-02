@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../api/branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -62,6 +63,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../api/utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul class="current">
@@ -154,8 +158,8 @@
 <h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
 <section id="create-and-build-a-scene">
 <h2>Create and build a scene<a class="headerlink" href="#create-and-build-a-scene" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/material.html#substance3d-api-material"><span class="std std-ref">material</span></a>,
-<a class="reference internal" href="../api/primitive.html#substance3d-api-primitive"><span class="std std-ref">primitive</span></a>, <a class="reference internal" href="../api/light.html#substance3d-api-light"><span class="std std-ref">light</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/material.html#module-substance3d.api.material.material"><span class="std std-ref">material</span></a>,
+<a class="reference internal" href="../api/primitive.html#module-substance3d.api.primitive.primitive"><span class="std std-ref">primitive</span></a>, <a class="reference internal" href="../api/light.html#module-substance3d.api.light.light"><span class="std std-ref">light</span></a></p>
 <p>Substance 3D Scene Automation (SSCA) projects require a scene in which to work. The scene acts like a canvas for a painter : without the canvas, the painter has nowhere to use their paint, just as without a scene, SSCA has no space in which to operate.</p>
 <p>The script below shows how to create a scene, add a cube and a light to it, and then save the scene.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># import the scene module from the api package</span>
@@ -202,7 +206,7 @@ As a result, the above scene tree is actually looking like this:</p>
 </section>
 <section id="load-and-edit-a-scene">
 <h2>Load and edit a scene<a class="headerlink" href="#load-and-edit-a-scene" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/transform.html#module-substance3d.api.transform.transform"><span class="std std-ref">transform</span></a>, <a class="reference internal" href="../api/camera.html#substance3d-api-camera"><span class="std std-ref">camera</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/transform.html#module-substance3d.api.transform.transform"><span class="std std-ref">transform</span></a>, <a class="reference internal" href="../api/camera.html#module-substance3d.api.camera.camera"><span class="std std-ref">camera</span></a></p>
 <p>While you can create scenes from scratch, it’s often useful to load existing 3D files.</p>
 <p>SSCA can load multiple different 3D filetypes beyond USD to modify and then save as USD,
 use the <code class="docutils literal notranslate"><span class="pre">scene.ALLOWED_EXTENSIONS</span></code> variable to get the full list.</p>
@@ -255,7 +259,7 @@ Instead, you can learn more about moving objects in the scene in this section ab
 </section>
 <section id="create-objects-with-ssca">
 <h2>Create objects with SSCA<a class="headerlink" href="#create-objects-with-ssca" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/primitive.html#substance3d-api-primitive"><span class="std std-ref">primitive</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/primitive.html#module-substance3d.api.primitive.primitive"><span class="std std-ref">primitive</span></a></p>
 <p>Earlier articles in this user guide have already covered how to create objects with SSCA, so instead of a full script, here’s an example of how to make a cube:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shape1</span> <span class="o">=</span> <span class="n">primitive</span><span class="o">.</span><span class="n">cube</span><span class="p">(</span><span class="n">my_scene</span><span class="p">,</span> <span class="s1">'cube'</span><span class="p">)</span>
 </pre></div>
@@ -532,7 +536,7 @@ existing one (if they exist), like you move a transform gizmo in a 3d software.<
 </section>
 <section id="material">
 <h2>Material<a class="headerlink" href="#material" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/material.html#substance3d-api-material"><span class="std std-ref">material</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/material.html#module-substance3d.api.material.material"><span class="std std-ref">material</span></a></p>
 <p>SSCA includes several options to create a material. They can be created from SBSAR files, texture directories, or with a set of inputs.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -712,7 +716,7 @@ you can now choose between mapping projection types when applying your material.
 </section>
 <section id="lights">
 <h2>Lights<a class="headerlink" href="#lights" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/light.html#substance3d-api-light"><span class="std std-ref">light</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/light.html#module-substance3d.api.light.light"><span class="std std-ref">light</span></a></p>
 <p>The USD format has a wide range of lights available, but by default some of their names may be unfamiliar. <a class="reference external" href="https://www.youtube.com/watch?v=c7qyI8pZvF4&amp;t=172s">This video</a> created by Nvidia covers the lights available with USD and explains how lights can behave differently with the USD format. The table below shows the USD equivalent of common light types:</p>
 <table class="docutils align-default">
 <thead>
@@ -755,7 +759,7 @@ To create a dome light and attach a texture to it, use:</p>
 </section>
 <section id="cameras">
 <h2>Cameras<a class="headerlink" href="#cameras" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/camera.html#substance3d-api-camera"><span class="std std-ref">camera</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/camera.html#module-substance3d.api.camera.camera"><span class="std std-ref">camera</span></a></p>
 <section id="create-cameras">
 <h3>Create cameras<a class="headerlink" href="#create-cameras" title="Link to this heading"></a></h3>
 <p>Cameras are necessary to create renders with SSCA. There are 3 ways to create a camera with the <code class="docutils literal notranslate"><span class="pre">camera</span></code> module:</p>
@@ -865,7 +869,7 @@ The snippet below shows how to render with a given background:</p>
 </section>
 <section id="export">
 <h2>Export<a class="headerlink" href="#export" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/export.html#substance3d-api-export"><span class="std std-ref">export</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/export.html#module-substance3d.api.export.export"><span class="std std-ref">export</span></a></p>
 <p>Sometimes you may need to export to formats other than USDA and USDC. SSCA allows you to export to FBX, GLTF and USDZ. Note that each file format has their own limitations, and they may not necessarily support saving all aspects of your scene.
 The snippet below shows how to export to each file format:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># export to USDZ</span>

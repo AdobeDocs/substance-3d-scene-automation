@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -74,6 +75,9 @@
 <li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -128,12 +132,12 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.calculate_bbox">
-<span class="sig-name descname"><span class="pre">calculate_bbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox" title="Link to this definition"></a></dt>
-<dd><p>Calculate a bounding box surrounding all the objects passed in</p>
+<span class="sig-name descname"><span class="pre">calculate_bbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox" title="Link to this definition"></a></dt>
+<dd><p>Calculate a bounding box surrounding all the prim handlers passed in</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the objects used to calculate the bounding box</p></li>
+<li><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the prim(s) used to calculate the bounding box</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box</p></li>
 </ul>
@@ -149,12 +153,12 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.calculate_bbox_midpoint">
-<span class="sig-name descname"><span class="pre">calculate_bbox_midpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox_midpoint" title="Link to this definition"></a></dt>
-<dd><p>Calculate the midpoint from the bounding box surrounding all the objects passed in</p>
+<span class="sig-name descname"><span class="pre">calculate_bbox_midpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox_midpoint" title="Link to this definition"></a></dt>
+<dd><p>Calculate the midpoint from the bounding box surrounding all the prim handlers passed in</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the objects used to calculate the bounding box midpoint</p></li>
+<li><p><strong>prim_handlers</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the prims used to calculate the bounding box midpoint</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box midpoint</p></li>
 </ul>
@@ -215,13 +219,13 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.bbox_info">
-<span class="sig-name descname"><span class="pre">bbox_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.bbox_info" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">bbox_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.bbox_info" title="Link to this definition"></a></dt>
 <dd><p>Return an info dict about bounding box size calculated from given arguments</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scene</strong> (<em>StageHandler</em>) – The current scene</p></li>
-<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – an object or a list of objects from which to compute the bbox info, if None then the whole scene will be used</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The current stage</p></li>
+<li><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>None</em>) – a prim or a list of prims from which to compute the bbox info, if None then the whole stage will be used</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box info</p></li>
 </ul>
@@ -258,12 +262,12 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.get_world_transform_matrix">
-<span class="sig-name descname"><span class="pre">get_world_transform_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.get_world_transform_matrix" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_world_transform_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.get_world_transform_matrix" title="Link to this definition"></a></dt>
 <dd><p>Get world transform matrix of the given object, useful to do a local to world conversion</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get world transform matrix</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get world transform matrix</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s world transform matrix</p></li>
 </ul>
 </dd>

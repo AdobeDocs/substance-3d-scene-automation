@@ -1,0 +1,13 @@
+substance3d.api.plugin
+----------------------
+.. automodule:: substance3d.api.plugin
+    :members:
+    :show-inheritance:
+    :member-order: bysource
+
+substance3d.api.plugin.panel
+----------------------------
+.. automodule:: substance3d.api.plugin.panel
+    :members:
+    :show-inheritance:
+    :member-order: bysource

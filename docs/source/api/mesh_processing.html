@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -62,41 +63,77 @@
 <li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">substance3d.api.mesh_processing</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#legacy-operator-api">Legacy operator API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#UnwrapOp"><code class="docutils literal notranslate"><span class="pre">UnwrapOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RepackOp"><code class="docutils literal notranslate"><span class="pre">RepackOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#TriangulateOp"><code class="docutils literal notranslate"><span class="pre">TriangulateOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveIsolatedVerticesOp"><code class="docutils literal notranslate"><span class="pre">RemoveIsolatedVerticesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#DecimationOp"><code class="docutils literal notranslate"><span class="pre">DecimationOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemeshOp"><code class="docutils literal notranslate"><span class="pre">RemeshOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#SubdivisionOp"><code class="docutils literal notranslate"><span class="pre">SubdivisionOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#CloseSmallHolesOp"><code class="docutils literal notranslate"><span class="pre">CloseSmallHolesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#OrientOutwardOp"><code class="docutils literal notranslate"><span class="pre">OrientOutwardOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#NormalizationOp"><code class="docutils literal notranslate"><span class="pre">NormalizationOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveDegenerateFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDegenerateFacesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveTJunctionsOp"><code class="docutils literal notranslate"><span class="pre">RemoveTJunctionsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#WeldMeshesOp"><code class="docutils literal notranslate"><span class="pre">WeldMeshesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#CombineMeshesOp"><code class="docutils literal notranslate"><span class="pre">CombineMeshesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveDuplicateFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDuplicateFacesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveDuplicateVerticesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDuplicateVerticesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveOccludedInstancesOp"><code class="docutils literal notranslate"><span class="pre">RemoveOccludedInstancesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveTinyFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveTinyFacesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#RemoveShortEdgesOp"><code class="docutils literal notranslate"><span class="pre">RemoveShortEdgesOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ResolveNonmanifoldnessOp"><code class="docutils literal notranslate"><span class="pre">ResolveNonmanifoldnessOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ResolveVertexNonmanifoldnessOp"><code class="docutils literal notranslate"><span class="pre">ResolveVertexNonmanifoldnessOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeMeshAreaOp"><code class="docutils literal notranslate"><span class="pre">ComputeMeshAreaOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeUVAreaOp"><code class="docutils literal notranslate"><span class="pre">ComputeUVAreaOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeEdgeLengthsOp"><code class="docutils literal notranslate"><span class="pre">ComputeEdgeLengthsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeFaceNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeFaceNormalsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeVertexNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeVertexNormalsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeNormalsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ComputeTangentsAndBitangentsOp"><code class="docutils literal notranslate"><span class="pre">ComputeTangentsAndBitangentsOp</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#QuadRecoverOp"><code class="docutils literal notranslate"><span class="pre">QuadRecoverOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.process"><code class="docutils literal notranslate"><span class="pre">process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.UnwrapOp"><code class="docutils literal notranslate"><span class="pre">UnwrapOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RepackOp"><code class="docutils literal notranslate"><span class="pre">RepackOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.TriangulateOp"><code class="docutils literal notranslate"><span class="pre">TriangulateOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveIsolatedVerticesOp"><code class="docutils literal notranslate"><span class="pre">RemoveIsolatedVerticesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.DecimationOp"><code class="docutils literal notranslate"><span class="pre">DecimationOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.decimate"><code class="docutils literal notranslate"><span class="pre">decimate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.decimate_v1"><code class="docutils literal notranslate"><span class="pre">decimate_v1()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemeshOp"><code class="docutils literal notranslate"><span class="pre">RemeshOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.SubdivisionOp"><code class="docutils literal notranslate"><span class="pre">SubdivisionOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.CloseSmallHolesOp"><code class="docutils literal notranslate"><span class="pre">CloseSmallHolesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.OrientOutwardOp"><code class="docutils literal notranslate"><span class="pre">OrientOutwardOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.NormalizationOp"><code class="docutils literal notranslate"><span class="pre">NormalizationOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDegenerateFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDegenerateFacesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveTJunctionsOp"><code class="docutils literal notranslate"><span class="pre">RemoveTJunctionsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.WeldMeshesOp"><code class="docutils literal notranslate"><span class="pre">WeldMeshesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.CombineMeshesOp"><code class="docutils literal notranslate"><span class="pre">CombineMeshesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDuplicateFacesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateVerticesOp"><code class="docutils literal notranslate"><span class="pre">RemoveDuplicateVerticesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveOccludedInstancesOp"><code class="docutils literal notranslate"><span class="pre">RemoveOccludedInstancesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveTinyFacesOp"><code class="docutils literal notranslate"><span class="pre">RemoveTinyFacesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.RemoveShortEdgesOp"><code class="docutils literal notranslate"><span class="pre">RemoveShortEdgesOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ResolveNonmanifoldnessOp"><code class="docutils literal notranslate"><span class="pre">ResolveNonmanifoldnessOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ResolveVertexNonmanifoldnessOp"><code class="docutils literal notranslate"><span class="pre">ResolveVertexNonmanifoldnessOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeMeshAreaOp"><code class="docutils literal notranslate"><span class="pre">ComputeMeshAreaOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeUVAreaOp"><code class="docutils literal notranslate"><span class="pre">ComputeUVAreaOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeEdgeLengthsOp"><code class="docutils literal notranslate"><span class="pre">ComputeEdgeLengthsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeFaceNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeFaceNormalsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeVertexNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeVertexNormalsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeNormalsOp"><code class="docutils literal notranslate"><span class="pre">ComputeNormalsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.ComputeTangentsAndBitangentsOp"><code class="docutils literal notranslate"><span class="pre">ComputeTangentsAndBitangentsOp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.mesh_processing.QuadRecoverOp"><code class="docutils literal notranslate"><span class="pre">QuadRecoverOp</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#functional-api">Functional API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functional-api">Functional API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.unwrap"><code class="docutils literal notranslate"><span class="pre">unwrap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.repack"><code class="docutils literal notranslate"><span class="pre">repack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.triangulate"><code class="docutils literal notranslate"><span class="pre">triangulate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_isolated_vertices"><code class="docutils literal notranslate"><span class="pre">remove_isolated_vertices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remesh"><code class="docutils literal notranslate"><span class="pre">remesh()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.subdivide"><code class="docutils literal notranslate"><span class="pre">subdivide()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.close_small_holes"><code class="docutils literal notranslate"><span class="pre">close_small_holes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.orient_outward"><code class="docutils literal notranslate"><span class="pre">orient_outward()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.normalize"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_degenerate_faces"><code class="docutils literal notranslate"><span class="pre">remove_degenerate_faces()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_t_junctions"><code class="docutils literal notranslate"><span class="pre">remove_t_junctions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.weld_meshes"><code class="docutils literal notranslate"><span class="pre">weld_meshes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.combine_meshes"><code class="docutils literal notranslate"><span class="pre">combine_meshes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_duplicate_faces"><code class="docutils literal notranslate"><span class="pre">remove_duplicate_faces()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_duplicate_vertices"><code class="docutils literal notranslate"><span class="pre">remove_duplicate_vertices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_occluded_instances"><code class="docutils literal notranslate"><span class="pre">remove_occluded_instances()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_tiny_faces"><code class="docutils literal notranslate"><span class="pre">remove_tiny_faces()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.remove_short_edges"><code class="docutils literal notranslate"><span class="pre">remove_short_edges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.resolve_nonmanifoldness"><code class="docutils literal notranslate"><span class="pre">resolve_nonmanifoldness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.resolve_vertex_nonmanifoldness"><code class="docutils literal notranslate"><span class="pre">resolve_vertex_nonmanifoldness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_mesh_area"><code class="docutils literal notranslate"><span class="pre">compute_mesh_area()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_uv_area"><code class="docutils literal notranslate"><span class="pre">compute_uv_area()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_edge_lengths"><code class="docutils literal notranslate"><span class="pre">compute_edge_lengths()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_face_normals"><code class="docutils literal notranslate"><span class="pre">compute_face_normals()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_vertex_normals"><code class="docutils literal notranslate"><span class="pre">compute_vertex_normals()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_normals"><code class="docutils literal notranslate"><span class="pre">compute_normals()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.compute_tangents_and_bitangents"><code class="docutils literal notranslate"><span class="pre">compute_tangents_and_bitangents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#substance3d.api.mesh_processing.command_execution.quad_recover"><code class="docutils literal notranslate"><span class="pre">quad_recover()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -149,9 +186,23 @@
 <p>The <code class="docutils literal notranslate"><span class="pre">*Op</span></code> classes and <code class="docutils literal notranslate"><span class="pre">process()</span></code> compatibility API will be deprecated in favor of the
 direct mesh-processing functions documented below.</p>
 </div>
+<dl class="py function" id="module-substance3d.api.mesh_processing.mesh_processing">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operators</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.process" title="Link to this definition"></a></dt>
+<dd><p>Process a list of mesh operators on the given target(s) and their subtree.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>) – Given target can be a stage, a single prim or a list of prims</p></li>
+<li><p><strong>operators</strong> (<em>list</em><em>[</em><a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.MeshOperator" title="substance3d.api.mesh_processing.operators.MeshOperator"><em>MeshOperator</em></a><em>]</em>) – A list of mesh operators</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py class">
-<dt class="sig sig-object py" id="UnwrapOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnwrapOp</span></span><a class="headerlink" href="#UnwrapOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.UnwrapOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnwrapOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.UnwrapOp" title="Link to this definition"></a></dt>
 <dd><p>Seam, parameterize and pack all meshes in the given subtree into a single UV tile.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -250,8 +301,8 @@ direct mesh-processing functions documented below.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RepackOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RepackOp</span></span><a class="headerlink" href="#RepackOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RepackOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RepackOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RepackOp" title="Link to this definition"></a></dt>
 <dd><p>Pack all meshes in the given subtree into a single UV tile.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -288,56 +339,158 @@ direct mesh-processing functions documented below.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="TriangulateOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TriangulateOp</span></span><a class="headerlink" href="#TriangulateOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.TriangulateOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TriangulateOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.TriangulateOp" title="Link to this definition"></a></dt>
 <dd><p>Triangulate all meshes in the given subtree.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveIsolatedVerticesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveIsolatedVerticesOp</span></span><a class="headerlink" href="#RemoveIsolatedVerticesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveIsolatedVerticesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveIsolatedVerticesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveIsolatedVerticesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove isolated vertices for all meshes in the given subtree.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="DecimationOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DecimationOp</span></span><a class="headerlink" href="#DecimationOp" title="Link to this definition"></a></dt>
-<dd><p>Decimate all meshes in the given subtree.</p>
-<blockquote>
-<div><p class="rubric">Attributes</p>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.DecimationOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DecimationOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.DecimationOp" title="Link to this definition"></a></dt>
+<dd><p>Compatibility operator using the original decimation implementation with the
+same options as <code class="docutils literal notranslate"><span class="pre">decimate_v1()</span></code>. Its behavior is unchanged by the global
+deprecation setting. Use the direct <code class="docutils literal notranslate"><span class="pre">decimate()</span></code> function for the new
+detail-preserving implementation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.decimate">
+<span class="sig-name descname"><span class="pre">decimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_facets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decimation_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail_preservation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">performance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preserve_attributes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.decimate" title="Link to this definition"></a></dt>
+<dd><p>Reduce triangle counts across all meshes in the given subtree using a total
+triangle budget or ratio and detail-preservation presets. Defaults below apply
+when options are omitted.</p>
 <table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
 <tbody>
-<tr class="row-odd"><td><p><strong>max_facets</strong></p></td>
-<td><p>int</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_facets</span></code></p></td>
 <td><p>10000</p></td>
-<td><p>Target maximum number of faces for either a single mesh or the entire scene (sum total of
-all mesh face counts).</p></td>
+<td><p>Positive, best-effort total triangle budget across selected mesh geometries,
+counted once per instantiated mesh, not per instance. This is a total
+budget, not a separate budget for each mesh. Meshes without instances
+are skipped.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>decimation_ratio</strong></p></td>
-<td><p>float</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decimation_ratio</span></code></p></td>
 <td><p>0.0</p></td>
-<td><p>A ratio for the target number of faces. Overrides max_facets for a single mesh if between
-0.001 and 0.999 (inclusive). Ignored when decimating a scene.</p></td>
+<td><p>Fraction of the input triangles to keep after triangulation across the
+selected meshes. Values in [0.001, 0.999] override <code class="docutils literal notranslate"><span class="pre">max_facets</span></code>;
+other values use <code class="docutils literal notranslate"><span class="pre">max_facets</span></code>. For example, 0.5 keeps about half.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>preserve_topology</strong></p></td>
-<td><p>bool</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detail_preservation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DecimationDetailPreservation.Medium</span></code></p></td>
+<td><p>Detail preservation at the specified budget: <code class="docutils literal notranslate"><span class="pre">VeryLow</span></code>, <code class="docutils literal notranslate"><span class="pre">Low</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Medium</span></code>, <code class="docutils literal notranslate"><span class="pre">High</span></code>, or <code class="docutils literal notranslate"><span class="pre">VeryHigh</span></code>. Higher settings favor concentrating
+the budget in detailed regions; they do not increase the requested
+triangle count or relax topology checks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">performance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DecimationPerformance.Balanced</span></code></p></td>
+<td><p>Speed-versus-quality preset: <code class="docutils literal notranslate"><span class="pre">Fast</span></code>, <code class="docutils literal notranslate"><span class="pre">Balanced</span></code>, or <code class="docutils literal notranslate"><span class="pre">Quality</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Fast</span></code> favors speed; <code class="docutils literal notranslate"><span class="pre">Quality</span></code> spends more processing time on
+output quality. This is separate from detail preservation and does not
+change the triangle budget or topology protection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preserve_attributes</span></code></p></td>
 <td><p>True</p></td>
-<td><p>Preserve topology of the input mesh. If false, connected components can disappear during
-edge collapses, among other topological changes.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>angle_threshold</strong></p></td>
-<td><p>float</p></td>
-<td><p>1e-8</p></td>
-<td><p>Maximum cos for the angle between two vectors for them to be considered collinear.</p></td>
+<td><p>Preserve supported input mesh attributes (see limitations below). When
+False, remove input attributes only when decimation runs. Output normals
+are recomputed only when decimation runs.</p></td>
 </tr>
 </tbody>
 </table>
-</div></blockquote>
+<p>The triangle budget is best-effort: topology protection can prevent reaching it.
+If the selected meshes already fit the budget, nothing changes: polygons,
+attributes, and normals stay as they are, even with <code class="docutils literal notranslate"><span class="pre">preserve_attributes=False</span></code>.
+Otherwise, meshes are triangulated and decimated, and normals are recomputed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Quality</span></code> considers meshes together to improve triangle-budget distribution
+across the scene. <code class="docutils literal notranslate"><span class="pre">Fast</span></code> and <code class="docutils literal notranslate"><span class="pre">Balanced</span></code> simplify meshes independently for
+faster processing. All presets use the same total triangle budget.</p>
+<p>Attribute preservation is limited to supported floating-point vertex attributes
+shared by the processed meshes, face attributes, and constant values. Vertex
+attributes must use the same name, type, number of channels, and usage across
+meshes. Reducing the triangle count may remove unsupported attributes, such as
+indexed UVs and edge attributes.
+Existing USD instancing limitations remain.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">substance3d.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">mesh_processing</span>
+
+<span class="n">mesh_processing</span><span class="o">.</span><span class="n">decimate</span><span class="p">(</span>
+    <span class="n">my_scene</span><span class="p">,</span>
+    <span class="n">max_facets</span><span class="o">=</span><span class="mi">50_000</span><span class="p">,</span>
+    <span class="n">detail_preservation</span><span class="o">=</span><span class="n">mesh_processing</span><span class="o">.</span><span class="n">DecimationDetailPreservation</span><span class="o">.</span><span class="n">High</span><span class="p">,</span>
+    <span class="n">performance</span><span class="o">=</span><span class="n">mesh_processing</span><span class="o">.</span><span class="n">DecimationPerformance</span><span class="o">.</span><span class="n">Quality</span><span class="p">,</span>
+    <span class="n">preserve_attributes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">decimation_ratio=0.5</span></code> instead of <code class="docutils literal notranslate"><span class="pre">max_facets</span></code> to keep about half of
+the input triangles. <code class="docutils literal notranslate"><span class="pre">preserve_topology</span></code> and <code class="docutils literal notranslate"><span class="pre">angle_threshold</span></code> belong to
+the deprecated implementation and are not accepted by this function. Use
+<code class="docutils literal notranslate"><span class="pre">decimate_v1()</span></code> for scripts that need them.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.decimate_v1">
+<span class="sig-name descname"><span class="pre">decimate_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_facets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decimation_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preserve_topology</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.decimate_v1" title="Link to this definition"></a></dt>
+<dd><p>Deprecated compatibility function using the original decimation implementation.
+It is available regardless of the global compatibility setting and logs a
+deprecation warning when called. Defaults below apply when options are omitted.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_facets</span></code></p></td>
+<td><p>10000</p></td>
+<td><p>Target maximum total triangle count across selected meshes after triangulation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decimation_ratio</span></code></p></td>
+<td><p>0.0</p></td>
+<td><p>Fraction of the input triangles to keep after triangulation.
+Values in [0.001, 0.999] override <code class="docutils literal notranslate"><span class="pre">max_facets</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preserve_topology</span></code></p></td>
+<td><p>True</p></td>
+<td><p>Prevent topological changes such as disappearing connected components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_threshold</span></code></p></td>
+<td><p>1e-8</p></td>
+<td><p>Collinearity cosine threshold.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To keep existing <code class="docutils literal notranslate"><span class="pre">decimate()</span></code> calls using the old signature and behavior, set
+<code class="docutils literal notranslate"><span class="pre">SBS3D_DEPRECATED_FEATURES=1</span></code> before starting SSCA, or enable the global setting
+before importing <code class="docutils literal notranslate"><span class="pre">mesh_processing</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">substance3d.api</span>
+
+<span class="n">substance3d</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">DEPRECATED_FEATURES</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">substance3d.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">mesh_processing</span>
+
+<span class="n">mesh_processing</span><span class="o">.</span><span class="n">decimate</span><span class="p">(</span><span class="n">my_scene</span><span class="p">,</span> <span class="n">max_facets</span><span class="o">=</span><span class="mi">50_000</span><span class="p">,</span> <span class="n">decimation_ratio</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This setting switches <code class="docutils literal notranslate"><span class="pre">decimate()</span></code> to the deprecated implementation at import
+time and enables a deprecation warning on each call. It also affects other SSCA
+APIs that participate in the global deprecation system. Without the setting,
+call <code class="docutils literal notranslate"><span class="pre">mesh_processing.decimate_v1(...)</span></code> explicitly for the old behavior.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemeshOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemeshOp</span></span><a class="headerlink" href="#RemeshOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemeshOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemeshOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemeshOp" title="Link to this definition"></a></dt>
 <dd><p>Remesh all meshes in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -365,8 +518,8 @@ relative to current vertex count.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="SubdivisionOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SubdivisionOp</span></span><a class="headerlink" href="#SubdivisionOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.SubdivisionOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SubdivisionOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.SubdivisionOp" title="Link to this definition"></a></dt>
 <dd><p>Subdivide all meshes in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -403,8 +556,8 @@ relative to current vertex count.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="CloseSmallHolesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CloseSmallHolesOp</span></span><a class="headerlink" href="#CloseSmallHolesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.CloseSmallHolesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CloseSmallHolesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.CloseSmallHolesOp" title="Link to this definition"></a></dt>
 <dd><p>Close small holes for all the meshes in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -426,8 +579,8 @@ relative to current vertex count.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="OrientOutwardOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrientOutwardOp</span></span><a class="headerlink" href="#OrientOutwardOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.OrientOutwardOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrientOutwardOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.OrientOutwardOp" title="Link to this definition"></a></dt>
 <dd><p>Orient the mesh faces so that the signed volume of each connected component is consistent and either positive or negative.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -444,8 +597,8 @@ relative to current vertex count.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="NormalizationOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NormalizationOp</span></span><a class="headerlink" href="#NormalizationOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.NormalizationOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NormalizationOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.NormalizationOp" title="Link to this definition"></a></dt>
 <dd><p>Normalize a single mesh in its local coordinate system in-place.
 The mesh is resized so it fits in a unit bounding box centered at the origin.</p>
 <blockquote>
@@ -475,8 +628,8 @@ The mesh is resized so it fits in a unit bounding box centered at the origin.</p
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveDegenerateFacesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDegenerateFacesOp</span></span><a class="headerlink" href="#RemoveDegenerateFacesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveDegenerateFacesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDegenerateFacesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDegenerateFacesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove degenerate faces from each mesh in the scene, in-place.
 The current method assumes input mesh is triangular.
 Non-degenerate facets adjacent to degenerate facets may be
@@ -484,8 +637,8 @@ re-triangulated as a result of the removal.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveTJunctionsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveTJunctionsOp</span></span><a class="headerlink" href="#RemoveTJunctionsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveTJunctionsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveTJunctionsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveTJunctionsOp" title="Link to this definition"></a></dt>
 <dd><p>Remove T-junctions from each mesh in the given subtree by splitting edges at vertices that lie on them without being connected to them.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -519,8 +672,8 @@ diagonal. Values are clamped to [0, 1]. Ignored when
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="WeldMeshesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WeldMeshesOp</span></span><a class="headerlink" href="#WeldMeshesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.WeldMeshesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WeldMeshesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.WeldMeshesOp" title="Link to this definition"></a></dt>
 <dd><p>Combine the selected meshes, weld nearby vertices, and separate the result into connected components. The first component is written to <code class="docutils literal notranslate"><span class="pre">output_path</span></code>, or to the first selected source mesh path when <code class="docutils literal notranslate"><span class="pre">output_path</span></code> is unset. Additional components use available suffixed names next to that path.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -532,8 +685,8 @@ diagonal. Values are clamped to [0, 1]. Ignored when
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="CombineMeshesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CombineMeshesOp</span></span><a class="headerlink" href="#CombineMeshesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.CombineMeshesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CombineMeshesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.CombineMeshesOp" title="Link to this definition"></a></dt>
 <dd><p>Combine the selected meshes into one mesh. The result is written to <code class="docutils literal notranslate"><span class="pre">output_path</span></code>, or to the first selected source mesh path when <code class="docutils literal notranslate"><span class="pre">output_path</span></code> is unset.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -541,8 +694,8 @@ diagonal. Values are clamped to [0, 1]. Ignored when
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveDuplicateFacesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDuplicateFacesOp</span></span><a class="headerlink" href="#RemoveDuplicateFacesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateFacesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDuplicateFacesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateFacesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove duplicate faces from each mesh in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -560,8 +713,8 @@ and (2,1,0)) are considered non-duplicates.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveDuplicateVerticesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDuplicateVerticesOp</span></span><a class="headerlink" href="#RemoveDuplicateVerticesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateVerticesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveDuplicateVerticesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveDuplicateVerticesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove duplicate vertices from each mesh in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -578,8 +731,8 @@ and (2,1,0)) are considered non-duplicates.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveOccludedInstancesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveOccludedInstancesOp</span></span><a class="headerlink" href="#RemoveOccludedInstancesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveOccludedInstancesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveOccludedInstancesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveOccludedInstancesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove fully occluded mesh instances from the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -607,8 +760,8 @@ and (2,1,0)) are considered non-duplicates.</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveTinyFacesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveTinyFacesOp</span></span><a class="headerlink" href="#RemoveTinyFacesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveTinyFacesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveTinyFacesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveTinyFacesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove zero-area faces from each mesh in the given subtree,
 zero-area threshold can be adjusted.</p>
 <blockquote>
@@ -631,8 +784,8 @@ zero-area threshold can be adjusted.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="RemoveShortEdgesOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveShortEdgesOp</span></span><a class="headerlink" href="#RemoveShortEdgesOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.RemoveShortEdgesOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RemoveShortEdgesOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.RemoveShortEdgesOp" title="Link to this definition"></a></dt>
 <dd><p>Remove short edges from each mesh in the given subtree.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -649,32 +802,32 @@ zero-area threshold can be adjusted.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ResolveNonmanifoldnessOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ResolveNonmanifoldnessOp</span></span><a class="headerlink" href="#ResolveNonmanifoldnessOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ResolveNonmanifoldnessOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ResolveNonmanifoldnessOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ResolveNonmanifoldnessOp" title="Link to this definition"></a></dt>
 <dd><p>Resolve non-manifold edges AND vertices for each mesh in the given subtree.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ResolveVertexNonmanifoldnessOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ResolveVertexNonmanifoldnessOp</span></span><a class="headerlink" href="#ResolveVertexNonmanifoldnessOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ResolveVertexNonmanifoldnessOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ResolveVertexNonmanifoldnessOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ResolveVertexNonmanifoldnessOp" title="Link to this definition"></a></dt>
 <dd><p>Resolve non-manifold vertices for each mesh in the given subtree.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeMeshAreaOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeMeshAreaOp</span></span><a class="headerlink" href="#ComputeMeshAreaOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeMeshAreaOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeMeshAreaOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeMeshAreaOp" title="Link to this definition"></a></dt>
 <dd><p>Return the combined area of all meshes.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeUVAreaOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeUVAreaOp</span></span><a class="headerlink" href="#ComputeUVAreaOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeUVAreaOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeUVAreaOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeUVAreaOp" title="Link to this definition"></a></dt>
 <dd><p>Return the combined UV area of all meshes.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeEdgeLengthsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeEdgeLengthsOp</span></span><a class="headerlink" href="#ComputeEdgeLengthsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeEdgeLengthsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeEdgeLengthsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeEdgeLengthsOp" title="Link to this definition"></a></dt>
 <dd><p>Create or update the mesh attribute containing edge lengths.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -691,8 +844,8 @@ zero-area threshold can be adjusted.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeFaceNormalsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeFaceNormalsOp</span></span><a class="headerlink" href="#ComputeFaceNormalsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeFaceNormalsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeFaceNormalsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeFaceNormalsOp" title="Link to this definition"></a></dt>
 <dd><p>Create or update the mesh attribute containing face normals.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -709,8 +862,8 @@ zero-area threshold can be adjusted.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeVertexNormalsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeVertexNormalsOp</span></span><a class="headerlink" href="#ComputeVertexNormalsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeVertexNormalsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeVertexNormalsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeVertexNormalsOp" title="Link to this definition"></a></dt>
 <dd><p>Create or update the mesh attribute containing vertex normals.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -758,8 +911,8 @@ zero-area threshold can be adjusted.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeNormalsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeNormalsOp</span></span><a class="headerlink" href="#ComputeNormalsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeNormalsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeNormalsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeNormalsOp" title="Link to this definition"></a></dt>
 <dd><p>Create or update the mesh attribute containing indexed normals.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -808,8 +961,8 @@ Edges with larger dihedral angles are considered “sharp” (feature) edges.</p
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="ComputeTangentsAndBitangentsOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeTangentsAndBitangentsOp</span></span><a class="headerlink" href="#ComputeTangentsAndBitangentsOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.ComputeTangentsAndBitangentsOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComputeTangentsAndBitangentsOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.ComputeTangentsAndBitangentsOp" title="Link to this definition"></a></dt>
 <dd><p>Compute mesh tangents and bitangents in local coordinate system.
 Create or update related mesh attributes, the new/updated tangent (first) and bitangent (second) attributes.</p>
 <blockquote>
@@ -859,8 +1012,8 @@ If false, the bitangent is computed as the derivative of v-coordinate</p></td>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="QuadRecoverOp">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QuadRecoverOp</span></span><a class="headerlink" href="#QuadRecoverOp" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.mesh_processing.QuadRecoverOp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QuadRecoverOp</span></span><a class="headerlink" href="#substance3d.api.mesh_processing.mesh_processing.QuadRecoverOp" title="Link to this definition"></a></dt>
 <dd><p>Recovers quads from pairs of adjacent triangles in a mesh if they satisfy the input parameters defining the shape of a valid quad.</p>
 <blockquote>
 <div><p class="rubric">Attributes</p>
@@ -887,6 +1040,436 @@ If false, the bitangent is computed as the derivative of v-coordinate</p></td>
 <p>The preferred API exposes these functions directly from <code class="docutils literal notranslate"><span class="pre">substance3d.api.mesh_processing</span></code>.
 For example, call <code class="docutils literal notranslate"><span class="pre">mesh_processing.decimate(target)</span></code> rather than constructing a
 <code class="docutils literal notranslate"><span class="pre">DecimationOp</span></code> and passing it to <code class="docutils literal notranslate"><span class="pre">process()</span></code>.</p>
+<dl class="py function" id="module-substance3d.api.mesh_processing.command_execution">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.unwrap">
+<span class="sig-name descname"><span class="pre">unwrap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_sharing_uvs_between_instances</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_normal_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_partition_chart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_elongated_islands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elongation_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunks_elongation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_cluster_confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_num_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_num_outliers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_uv_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_island_rotations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_num_uv_tiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.unwrap" title="Link to this definition"></a></dt>
+<dd><p>Seam, parameterize, and pack mesh UVs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>mode</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.UnwrapMode" title="substance3d.api.mesh_processing.operators.UnwrapMode"><em>UnwrapMode</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>enable_sharing_uvs_between_instances</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>input_normal_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>enable_partition_chart</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>enable_elongated_islands</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>elongation_threshold</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>chunks_elongation</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_cluster_confidence</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_num_iterations</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_num_outliers</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>input_uv_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_island_rotations</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>padding_size</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_num_uv_tiles</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.repack">
+<span class="sig-name descname"><span class="pre">repack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_island_rotations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_num_uv_tiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.repack" title="Link to this definition"></a></dt>
+<dd><p>Pack existing mesh UVs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>input_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_island_rotations</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>padding_size</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_num_uv_tiles</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.triangulate">
+<span class="sig-name descname"><span class="pre">triangulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip_orientation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.triangulate" title="Link to this definition"></a></dt>
+<dd><p>Triangulate meshes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>flip_orientation</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_isolated_vertices">
+<span class="sig-name descname"><span class="pre">remove_isolated_vertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_isolated_vertices" title="Link to this definition"></a></dt>
+<dd><p>Remove isolated mesh vertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remesh">
+<span class="sig-name descname"><span class="pre">remesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_num_vertices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remesh_coefficient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs_noise_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remesh" title="Link to this definition"></a></dt>
+<dd><p>Remesh geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>target_num_vertices</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>remesh_coefficient</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>abs_noise_level</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.subdivide">
+<span class="sig-name descname"><span class="pre">subdivide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_limit_surface</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.subdivide" title="Link to this definition"></a></dt>
+<dd><p>Subdivide meshes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>scheme</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.SubdivisionScheme" title="substance3d.api.mesh_processing.operators.SubdivisionScheme"><em>SubdivisionScheme</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_levels</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>use_limit_surface</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.close_small_holes">
+<span class="sig-name descname"><span class="pre">close_small_holes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_hole_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangulate_holes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.close_small_holes" title="Link to this definition"></a></dt>
+<dd><p>Close small mesh holes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>max_hole_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>triangulate_holes</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.orient_outward">
+<span class="sig-name descname"><span class="pre">orient_outward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.orient_outward" title="Link to this definition"></a></dt>
+<dd><p>Orient connected mesh components consistently.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>positive</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.normalize">
+<span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize_normals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize_tangents_bitangents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reorient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.normalize" title="Link to this definition"></a></dt>
+<dd><p>Normalize meshes in local space.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>normalize_normals</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>normalize_tangents_bitangents</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>reorient</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_degenerate_faces">
+<span class="sig-name descname"><span class="pre">remove_degenerate_faces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_degenerate_faces" title="Link to this definition"></a></dt>
+<dd><p>Remove degenerate mesh faces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_t_junctions">
+<span class="sig-name descname"><span class="pre">remove_t_junctions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_relative_to_bounding_box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_in_stage_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangulate_affected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_t_junctions" title="Link to this definition"></a></dt>
+<dd><p>Remove T-junctions from meshes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>tolerance_relative_to_bounding_box</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>tolerance_in_stage_units</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>boundary_only</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>triangulate_affected</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.weld_meshes">
+<span class="sig-name descname"><span class="pre">weld_meshes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_relative_to_bounding_box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_in_stage_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.weld_meshes" title="Link to this definition"></a></dt>
+<dd><p>Combine meshes, weld nearby vertices, and separate connected components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>tolerance_relative_to_bounding_box</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>tolerance_in_stage_units</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>boundary_only</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>output_path</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.combine_meshes">
+<span class="sig-name descname"><span class="pre">combine_meshes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">preserve_attributes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.combine_meshes" title="Link to this definition"></a></dt>
+<dd><p>Combine meshes into one mesh.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>preserve_attributes</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>output_path</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_duplicate_faces">
+<span class="sig-name descname"><span class="pre">remove_duplicate_faces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">consider_orientation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_duplicate_faces" title="Link to this definition"></a></dt>
+<dd><p>Remove duplicate mesh faces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>consider_orientation</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_duplicate_vertices">
+<span class="sig-name descname"><span class="pre">remove_duplicate_vertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_attributes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_duplicate_vertices" title="Link to this definition"></a></dt>
+<dd><p>Remove duplicate mesh vertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>extra_attributes</strong> (<em>list</em><em>[</em><em>int</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>boundary_only</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_occluded_instances">
+<span class="sig-name descname"><span class="pre">remove_occluded_instances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_occluded_instances" title="Link to this definition"></a></dt>
+<dd><p>Remove fully occluded mesh instances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>precision</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.RemoveOccludedInstancesPrecision" title="substance3d.api.mesh_processing.operators.RemoveOccludedInstancesPrecision"><em>RemoveOccludedInstancesPrecision</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_tiny_faces">
+<span class="sig-name descname"><span class="pre">remove_tiny_faces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">null_area_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_isolated_vertices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_tiny_faces" title="Link to this definition"></a></dt>
+<dd><p>Remove faces at or below an area threshold.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>null_area_threshold</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>remove_isolated_vertices</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.remove_short_edges">
+<span class="sig-name descname"><span class="pre">remove_short_edges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.remove_short_edges" title="Link to this definition"></a></dt>
+<dd><p>Remove edges at or below a length threshold.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.resolve_nonmanifoldness">
+<span class="sig-name descname"><span class="pre">resolve_nonmanifoldness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.resolve_nonmanifoldness" title="Link to this definition"></a></dt>
+<dd><p>Resolve non-manifold mesh features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.resolve_vertex_nonmanifoldness">
+<span class="sig-name descname"><span class="pre">resolve_vertex_nonmanifoldness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.resolve_vertex_nonmanifoldness" title="Link to this definition"></a></dt>
+<dd><p>Resolve non-manifold mesh vertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_mesh_area">
+<span class="sig-name descname"><span class="pre">compute_mesh_area</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_mesh_area" title="Link to this definition"></a></dt>
+<dd><p>Return the combined mesh surface area.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_uv_area">
+<span class="sig-name descname"><span class="pre">compute_uv_area</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_signed_area</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_uv_area" title="Link to this definition"></a></dt>
+<dd><p>Return the combined mesh UV area.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>use_signed_area</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_edge_lengths">
+<span class="sig-name descname"><span class="pre">compute_edge_lengths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_edge_lengths" title="Link to this definition"></a></dt>
+<dd><p>Create or update the edge-length attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_face_normals">
+<span class="sig-name descname"><span class="pre">compute_face_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_face_normals" title="Link to this definition"></a></dt>
+<dd><p>Create or update the face-normal attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_vertex_normals">
+<span class="sig-name descname"><span class="pre">compute_vertex_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weighted_corner_normal_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recompute_weighted_corner_normals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_weighted_corner_normals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_vertex_normals" title="Link to this definition"></a></dt>
+<dd><p>Create or update the vertex-normal attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>weight_type</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.NormalWeightingType" title="substance3d.api.mesh_processing.operators.NormalWeightingType"><em>NormalWeightingType</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>weighted_corner_normal_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>recompute_weighted_corner_normals</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>keep_weighted_corner_normals</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_normals">
+<span class="sig-name descname"><span class="pre">compute_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facet_normal_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recompute_facet_normals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_facet_normals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_angle_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cone_vertices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_normals" title="Link to this definition"></a></dt>
+<dd><p>Create or update indexed mesh normals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>output_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>weight_type</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.NormalWeightingType" title="substance3d.api.mesh_processing.operators.NormalWeightingType"><em>NormalWeightingType</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>facet_normal_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>recompute_facet_normals</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>keep_facet_normals</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>feature_angle_threshold</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>cone_vertices</strong> (<em>list</em><em>[</em><em>int</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.compute_tangents_and_bitangents">
+<span class="sig-name descname"><span class="pre">compute_tangents_and_bitangents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangent_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitangent_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uv_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_element_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_with_sign</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orthogonalize_bitangent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_existing_tangent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.compute_tangents_and_bitangents" title="Link to this definition"></a></dt>
+<dd><p>Create or update tangent and bitangent attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>tangent_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>bitangent_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>uv_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>normal_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>output_element_type</strong> (<a class="reference internal" href="../substance3d.api.mesh_processing.html#substance3d.api.mesh_processing.operators.MeshAttributeElement" title="substance3d.api.mesh_processing.operators.MeshAttributeElement"><em>MeshAttributeElement</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>pad_with_sign</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>orthogonalize_bitangent</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>keep_existing_tangent</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.mesh_processing.command_execution.quad_recover">
+<span class="sig-name descname"><span class="pre">quad_recover</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_corner_angular_deviation_degrees</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_planarity_angular_deviation_degrees</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facet_normal_attr_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.mesh_processing.command_execution.quad_recover" title="Link to this definition"></a></dt>
+<dd><p>Recover valid quads from adjacent triangle pairs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>StageHandler</em>)</p></li>
+<li><p><strong>max_corner_angular_deviation_degrees</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>max_planarity_angular_deviation_degrees</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>facet_normal_attr_id</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 </section>
 

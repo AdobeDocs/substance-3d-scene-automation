@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="substance3d.api.export" href="export.html" />
-    <link rel="prev" title="substance3d.api.primitive" href="primitive.html" /> 
+    <link rel="prev" title="substance3d.dimension.project" href="project.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">substance3d.api.variant</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.variant.variant.create"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#substance3d.api.variant.variant.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
@@ -72,6 +73,9 @@
 <li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -119,7 +123,7 @@
 <span id="substance3d-api-variant"></span><h1>substance3d.api.variant<a class="headerlink" href="#module-substance3d.api.variant.variant" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.create">
-<span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.create" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.create" title="Link to this definition"></a></dt>
 <dd><p>Create a new Variant on this object into the given VariantSet (by default <cite>DEFAULT_VS_NAME</cite>). Enter with
 key word <cite>with</cite> in the variant edit context to create variation, the given object and all its children
 are include in the variation, if an object outside the given object hierarchy is edited it will not be
@@ -144,7 +148,7 @@ taken into account in the variant, it will modify in a classic way.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which will be applied the variant, all its children are also included</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which will be applied the variant, all its children are also included</p></li>
 <li><p><strong>variant_identifier</strong> (<em>str</em>) – the given identifier / name for this new variant</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the new variant will be created</p></li>
 </ul>
@@ -157,13 +161,13 @@ taken into account in the variant, it will modify in a classic way.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get" title="Link to this definition"></a></dt>
 <dd><p>Get the Variant of the given object corresponding to the given name. By default the Variant will
 be search into <cite>DEFAULT_VS_NAME</cite> variant set.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which is applied the variant</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which is applied the variant</p></li>
 <li><p><strong>variant_identifier</strong> (<em>str</em>) – the given identifier / name for the desired variant</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the variant is created</p></li>
 </ul>
@@ -176,12 +180,12 @@ be search into <cite>DEFAULT_VS_NAME</cite> variant set.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.get_identifiers">
-<span class="sig-name descname"><span class="pre">get_identifiers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_identifiers" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_identifiers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_identifiers" title="Link to this definition"></a></dt>
 <dd><p>Return a list of Variant’s identifier/name for the given VariantSet (by default <cite>DEFAULT_VS_NAME</cite>)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which is applied the variants</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which is applied the variants</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the variants are created</p></li>
 </ul>
 </dd>
@@ -193,12 +197,12 @@ be search into <cite>DEFAULT_VS_NAME</cite> variant set.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.get_selection">
-<span class="sig-name descname"><span class="pre">get_selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_selection" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_selection" title="Link to this definition"></a></dt>
 <dd><p>Return the identifier / name of the selected variant for the given VariantSet (by default <cite>DEFAULT_VS_NAME</cite>)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which is applied the variants</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which is applied the variants</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the variants are created</p></li>
 </ul>
 </dd>
@@ -210,12 +214,12 @@ be search into <cite>DEFAULT_VS_NAME</cite> variant set.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.set">
-<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.set" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.set" title="Link to this definition"></a></dt>
 <dd><p>Set the given Variant as active variant selection on the given object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which is applied the variants</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which is applied the variants</p></li>
 <li><p><strong>variant_identifier</strong> (<em>str</em>) – the given identifier / name for the desired variant</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the variants are created</p></li>
 </ul>
@@ -225,13 +229,13 @@ be search into <cite>DEFAULT_VS_NAME</cite> variant set.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.clear">
-<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.clear" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'variants'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.clear" title="Link to this definition"></a></dt>
 <dd><p>Clear the variant selection for the given object. If no selection is active for
 the given variant set (or the variant set does not exist on the prim), this is a no-op.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object on which is applied the variants</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim on which is applied the variants</p></li>
 <li><p><strong>variant_set</strong> (<em>str</em>) – the variant set identifier in which the variants are created</p></li>
 </ul>
 </dd>
@@ -240,11 +244,11 @@ the given variant set (or the variant set does not exist on the prim), this is a
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.get_primary_variant_set">
-<span class="sig-name descname"><span class="pre">get_primary_variant_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_primary_variant_set" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_primary_variant_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.get_primary_variant_set" title="Link to this definition"></a></dt>
 <dd><p>Get the value of <cite>primaryVariantSet</cite> from PrimaryVariantSetAPI on the given object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>obj</strong> (<em>PrimHandler</em>) – object on which the PrimaryVariantSetAPI schema is queried</p>
+<dd class="field-odd"><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – prim on which the PrimaryVariantSetAPI schema is queried</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>authored primary variant set name or None when not authored</p>
@@ -257,12 +261,12 @@ the given variant set (or the variant set does not exist on the prim), this is a
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.variant.variant.set_primary_variant_set">
-<span class="sig-name descname"><span class="pre">set_primary_variant_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary_variant_set</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.set_primary_variant_set" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_primary_variant_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary_variant_set</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.variant.variant.set_primary_variant_set" title="Link to this definition"></a></dt>
 <dd><p>Set <cite>primaryVariantSet</cite> through PrimaryVariantSetAPI on the given object.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – object on which the PrimaryVariantSetAPI schema is authored</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – prim on which the PrimaryVariantSetAPI schema is authored</p></li>
 <li><p><strong>primary_variant_set</strong> (<em>str</em>) – variant set name to set as primary</p></li>
 </ul>
 </dd>
@@ -275,7 +279,7 @@ the given variant set (or the variant set does not exist on the prim), this is a
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="primitive.html" class="btn btn-neutral float-left" title="substance3d.api.primitive" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="project.html" class="btn btn-neutral float-left" title="substance3d.dimension.project" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="export.html" class="btn btn-neutral float-right" title="substance3d.api.export" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

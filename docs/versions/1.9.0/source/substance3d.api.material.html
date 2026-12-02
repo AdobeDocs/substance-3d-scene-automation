@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>substance3d.api.material package &mdash; Substance3d API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Substance3d API
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/scene.html">substance3d.api.scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/branch.html">substance3d.api.scene.branch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/animation.html">substance3d.api.scene.animation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/variant.html">substance3d.api.variant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/export.html">substance3d.api.export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/thumbnails.html">substance3d.api.thumbnails</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/transform.html">substance3d.api.transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/transform_utilities.html">substance3d.api.transform.transform_utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/light.html">substance3d.api.light</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/camera.html">substance3d.api.camera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/material.html">substance3d.api.material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/material_utilities.html">substance3d.api.material.material_utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/renderer.html">substance3d.api.renderer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/image.html">substance3d.api.image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/utility.html">substance3d.api.utility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/stats.html">substance3d.api.stats</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/mainconcepts.html">Main Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/gettingstarted.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/nextsteps.html">Next Steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/handlers.html">How to use Handlers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/knownissues.html">Known Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/mesh_processing.html">CAD &amp; Mesh Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/workflow_variant_compiler.html">Variant Compiler Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/workflow_batch_renderer.html">Batch Renderer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userdoc/workflow_bom_material_assignment.html">BOM Material Assignment Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Note:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="release.html">Substance3d Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Substance3d API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">substance3d.api.material package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/substance3d.api.material.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="substance3d-api-material-package">
+<h1>substance3d.api.material package<a class="headerlink" href="#substance3d-api-material-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="substance3d-api-material-material-module">
+<h2>substance3d.api.material.material module<a class="headerlink" href="#substance3d-api-material-material-module" title="Link to this heading"></a></h2>
+</section>
+<section id="module-substance3d.api.material.sbsar_utilities">
+<span id="substance3d-api-material-sbsar-utilities-module"></span><h2>substance3d.api.material.sbsar_utilities module<a class="headerlink" href="#module-substance3d.api.material.sbsar_utilities" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SbsarType</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Enumeration of all the sbsar input types</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.FLOAT1">
+<span class="sig-name descname"><span class="pre">FLOAT1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.FLOAT1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.FLOAT2">
+<span class="sig-name descname"><span class="pre">FLOAT2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.FLOAT2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.FLOAT3">
+<span class="sig-name descname"><span class="pre">FLOAT3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.FLOAT3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.FLOAT4">
+<span class="sig-name descname"><span class="pre">FLOAT4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.FLOAT4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.FONT">
+<span class="sig-name descname"><span class="pre">FONT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.FONT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.IMAGE">
+<span class="sig-name descname"><span class="pre">IMAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.IMAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.INTEGER1">
+<span class="sig-name descname"><span class="pre">INTEGER1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.INTEGER1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.INTEGER2">
+<span class="sig-name descname"><span class="pre">INTEGER2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.INTEGER2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.INTEGER3">
+<span class="sig-name descname"><span class="pre">INTEGER3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.INTEGER3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.INTEGER4">
+<span class="sig-name descname"><span class="pre">INTEGER4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.INTEGER4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarType.STRING">
+<span class="sig-name descname"><span class="pre">STRING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarType.STRING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SbsarWidget</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Enumeration of all the sbsar input widget</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.ANGLE">
+<span class="sig-name descname"><span class="pre">ANGLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.ANGLE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.COLOR">
+<span class="sig-name descname"><span class="pre">COLOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.COLOR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.COMBOBOX">
+<span class="sig-name descname"><span class="pre">COMBOBOX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.COMBOBOX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.ENUMBUTTONS">
+<span class="sig-name descname"><span class="pre">ENUMBUTTONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.ENUMBUTTONS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.IMAGE">
+<span class="sig-name descname"><span class="pre">IMAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.IMAGE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.NONE">
+<span class="sig-name descname"><span class="pre">NONE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.NONE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.POSITION">
+<span class="sig-name descname"><span class="pre">POSITION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.POSITION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.REVERSEPOSITION">
+<span class="sig-name descname"><span class="pre">REVERSEPOSITION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.REVERSEPOSITION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.SLIDER">
+<span class="sig-name descname"><span class="pre">SLIDER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.SLIDER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.STRAIGHTTRANSFORMATION">
+<span class="sig-name descname"><span class="pre">STRAIGHTTRANSFORMATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.STRAIGHTTRANSFORMATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.TOGGLEBUTTON">
+<span class="sig-name descname"><span class="pre">TOGGLEBUTTON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.TOGGLEBUTTON" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.SbsarWidget.TRANSFORMATION">
+<span class="sig-name descname"><span class="pre">TRANSFORMATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.SbsarWidget.TRANSFORMATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.bake_sbsar">
+<span class="sig-name descname"><span class="pre">bake_sbsar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.bake_sbsar" title="Link to this definition"></a></dt>
+<dd><p>Bake a given sbsar material. The sbsar will be saved as an usda file with its textures baked as png.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>obj</strong> (<em>PrimHandler</em>) – A valid sbsar material</p></li>
+<li><p><strong>output_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – directory where the texture will be written, default location is next to the parent</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the usda path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.bake_scene_sbsar">
+<span class="sig-name descname"><span class="pre">bake_scene_sbsar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.bake_scene_sbsar" title="Link to this definition"></a></dt>
+<dd><p>Bake all the given scene’s referenced sbsar files. Each sbsar will be save as a usda file with its textures baked as png.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>StageHandler</em>) – the scene to bake all the sbsar material</p></li>
+<li><p><strong>output_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – directory where the texture will be written, default location is next to the parent</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a list of usda</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.sbsar_utilities.is_sbsar_material">
+<span class="sig-name descname"><span class="pre">is_sbsar_material</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">material</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.sbsar_utilities.is_sbsar_material" title="Link to this definition"></a></dt>
+<dd><p>True if material object is a sbsar</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>material</strong> (<em>PrimHandler</em>) – the given object to check if it’s a sbsar material</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if material is sbsar</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-contents">
+<h2>Module contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+</section>
+<section id="module-substance3d.api.material.material_utilities">
+<span id="substance3d-api-material-material-utilities-module"></span><h2>substance3d.api.material.material_utilities module<a class="headerlink" href="#module-substance3d.api.material.material_utilities" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="substance3d.api.material.material_utilities.Definitions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Definitions</span></span><a class="headerlink" href="#substance3d.api.material.material_utilities.Definitions" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.material_utilities.add_definition_from_existing">
+<span class="sig-name descname"><span class="pre">add_definition_from_existing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">existing_definition_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_definition_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.material_utilities.add_definition_from_existing" title="Link to this definition"></a></dt>
+<dd><p>Adds a new material definition by converting an existing material definition. Restrictions apply as to which conversions are supported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>material</strong> (<em>PrimHandler</em>) – A material object</p></li>
+<li><p><strong>existing_definition_type</strong> (<a class="reference internal" href="#substance3d.api.material.material_utilities.Definitions" title="substance3d.api.material.material_utilities.Definitions"><em>Definitions</em></a>) – A value from Definitions</p></li>
+<li><p><strong>new_definition_type</strong> (<a class="reference internal" href="#substance3d.api.material.material_utilities.Definitions" title="substance3d.api.material.material_utilities.Definitions"><em>Definitions</em></a>) – A value from Definitions</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The updated material</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.material_utilities.bake_connections">
+<span class="sig-name descname"><span class="pre">bake_connections</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'*'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.material_utilities.bake_connections" title="Link to this definition"></a></dt>
+<dd><p>For each connection present in the children of the material, child type can be defined by the argument ‘type’, the connection
+will be cleared and replaced by the final value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>PrimHandler</em>) – the material</p></li>
+<li><p><strong>type</strong> (<em>str</em>) – bake only prim child connections of the given type.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.material_utilities.convert_vertex_colors_to_materials">
+<span class="sig-name descname"><span class="pre">convert_vertex_colors_to_materials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material_name_pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset_name_pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.material_utilities.convert_vertex_colors_to_materials" title="Link to this definition"></a></dt>
+<dd><p>Using the displayColor primvar on the provided meshes, locates faces that have a solid color, creates a single material for each of those colors, and then binds the material to the mesh or to a newly created geomsubset of the mesh.</p>
+<p>When a color covers all faces of a mesh the material for that color is bound directly to the mesh. When a color covers only a subset of faces on a mesh, a geom subset is created on the mesh and the material is bound to that. If a mesh has some non-solid colored faces, the mesh will be skipped.</p>
+<p>Callers may specify either the meshes to operate on, or they may specify a single parent prim that contains the meshes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A prim handler or a list of prim handlers to meshes, or a single parent prim</p></li>
+<li><p><strong>material_name_pattern</strong> (<em>str</em>) – The pattern used to name any created materials, it may contain ‘{r}’, ‘{g}’ and ‘{b}’ which will be replaced by the corresponding color channel value of the vertex color (e.g. ‘mat_{r}_{g}_{b}’)</p></li>
+<li><p><strong>subset_name_pattern</strong> (<em>str</em>) – The pattern used to name any created geom subsets, it may contain ‘{r}’, ‘{g}’ and ‘{b}’ which will be replaced by the corresponding color channel value of the vertex color (e.g. ‘subset_{r}_{g}_{b}’)</p></li>
+<li><p><strong>parent</strong> (<em>PrimHandler</em>) – The parent under which the materials will be created</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.material.material_utilities.find_material_path_from_file">
+<span class="sig-name descname"><span class="pre">find_material_path_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sbsar_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.material.material_utilities.find_material_path_from_file" title="Link to this definition"></a></dt>
+<dd><p>Find the first material prim path, if no filter is given, in the file.
+Can be useful when referencing a file has no defaultPrim or when the desired prim is not at the root level</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sbsar_path</strong> (<em>str</em><em> | </em><em>Path</em>) – sbsar filepath</p></li>
+<li><p><strong>filter</strong> (<em>str</em><em> | </em><em>None</em>) – search the prim based on filter</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the material object path</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Adobe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

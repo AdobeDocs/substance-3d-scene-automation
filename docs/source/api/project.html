@@ -1,0 +1,384 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>substance3d.dimension.project &mdash; Substance3d API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="substance3d.api.variant" href="variant.html" />
+    <link rel="prev" title="substance3d.api.primitive" href="primitive.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Substance3d API
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="scene.html">substance3d.api.scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch.html">substance3d.api.scene.branch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">substance3d.dimension.project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.setup_project_stage"><code class="docutils literal notranslate"><span class="pre">setup_project_stage()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.is_project"><code class="docutils literal notranslate"><span class="pre">is_project()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.add_scene"><code class="docutils literal notranslate"><span class="pre">add_scene()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.add_shot"><code class="docutils literal notranslate"><span class="pre">add_shot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.delete_shot"><code class="docutils literal notranslate"><span class="pre">delete_shot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.rename_scene_identifier"><code class="docutils literal notranslate"><span class="pre">rename_scene_identifier()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.rename_shot_identifier"><code class="docutils literal notranslate"><span class="pre">rename_shot_identifier()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.activate_scene_and_shot"><code class="docutils literal notranslate"><span class="pre">activate_scene_and_shot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.get_scene_names"><code class="docutils literal notranslate"><span class="pre">get_scene_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.get_shot_names"><code class="docutils literal notranslate"><span class="pre">get_shot_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#substance3d.dimension.project.project.get_current_scene_and_shot"><code class="docutils literal notranslate"><span class="pre">get_current_scene_and_shot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="variant.html">substance3d.api.variant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">substance3d.api.export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thumbnails.html">substance3d.api.thumbnails</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform.html">substance3d.api.transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_utilities.html">substance3d.api.transform.transform_utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="light.html">substance3d.api.light</a></li>
+<li class="toctree-l1"><a class="reference internal" href="camera.html">substance3d.api.camera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="material.html">substance3d.api.material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="material_utilities.html">substance3d.api.material.material_utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="renderer.html">substance3d.api.renderer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image.html">substance3d.api.image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mesh_processing.html">substance3d.api.mesh_processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/mainconcepts.html">Main Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/gettingstarted.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/nextsteps.html">Next Steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/handlers.html">How to use Handlers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/knownissues.html">Known Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/mesh_processing.html">CAD &amp; Mesh Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/workflow_variant_compiler.html">Variant Compiler Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/workflow_batch_renderer.html">Batch Renderer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userdoc/workflow_bom_material_assignment.html">BOM Material Assignment Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Note:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../release.html">Substance3d Release Notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Substance3d API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">substance3d.dimension.project</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/source/api/project.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-substance3d.dimension.project.project">
+<span id="substance3d-dimension-project"></span><h1>substance3d.dimension.project<a class="headerlink" href="#module-substance3d.dimension.project.project" title="Link to this heading"></a></h1>
+<p>Stager project Scenes and Shots.</p>
+<p>A project can be configured to have multiple configurations or layouts.
+These are called “scenes” and they can be accessed via variants. Each scene
+can have multiple lighting and camera configurations, each called “shot”.
+Despite the focus on layout and lighting, all aspects of a stage can be
+authored in either scenes or shots.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.setup_project_stage">
+<span class="sig-name descname"><span class="pre">setup_project_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">authoring_application</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meters_per_unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.setup_project_stage" title="Link to this definition"></a></dt>
+<dd><p>Create a new, empty Stager project stage.</p>
+<p>Bootstraps an in-memory USD stage with the default Stager project structure: a
+<code class="docutils literal notranslate"><span class="pre">/Scene</span></code> root prim, up axis and units, and the assets/project layers a Scene can be
+added to. Call <a class="reference internal" href="#substance3d.dimension.project.project.add_scene" title="substance3d.dimension.project.project.add_scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_scene()</span></code></a> next to create the project’s first named Scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>authoring_application</strong> (<em>str</em>) – name recorded in the stage documentation</p></li>
+<li><p><strong>meters_per_unit</strong> (<em>float</em>) – units for the stage, in meters per unit</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the new project StageHandler, with no scenes yet</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>StageHandler</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.is_project">
+<span class="sig-name descname"><span class="pre">is_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.is_project" title="Link to this definition"></a></dt>
+<dd><p>Check whether a stage is a Stager project.</p>
+<p>A stage is a project when its root layer carries the Stager project version, as written
+by <a class="reference internal" href="#substance3d.dimension.project.project.setup_project_stage" title="substance3d.dimension.project.project.setup_project_stage"><code class="xref py py-func docutils literal notranslate"><span class="pre">setup_project_stage()</span></code></a> and by saved Stager projects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stage</strong> (<em>StageHandler</em>) – the StageHandler to check</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the stage is a Stager project, False otherwise</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.add_scene">
+<span class="sig-name descname"><span class="pre">add_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_current_scene</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.add_scene" title="Link to this definition"></a></dt>
+<dd><p>Add a new Scene to the project.</p>
+<p>By default the contents of the currently active Scene are duplicated into the new one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier for the new Scene.  If copy_current_scene is True this parameter</p></li>
+<li><p><strong>copy_current_scene</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+<p>is ignored and the id derived from the current Scene.
+:param copy_current_scene: if True, duplicate the current Scene into the new one
+:return: the identifier of the newly created Scene</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.add_shot">
+<span class="sig-name descname"><span class="pre">add_shot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shot_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_shot_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.add_shot" title="Link to this definition"></a></dt>
+<dd><p>Add a new Shot to an existing Scene.</p>
+<p>By default the new Shot is created empty. Pass <code class="docutils literal notranslate"><span class="pre">copy_shot_id</span></code> to duplicate an existing
+Shot in the same Scene instead; if <code class="docutils literal notranslate"><span class="pre">shot_id</span></code> is left empty while duplicating, the new
+identifier is derived from the source Shot’s identifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier of the Scene to add the Shot to</p></li>
+<li><p><strong>shot_id</strong> (<em>str</em>) – optional identifier for the new Shot</p></li>
+<li><p><strong>copy_shot_id</strong> (<em>str</em>) – optional identifier of an existing Shot to duplicate</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the identifier of the newly created Shot</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.delete_shot">
+<span class="sig-name descname"><span class="pre">delete_shot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shot_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.delete_shot" title="Link to this definition"></a></dt>
+<dd><p>Delete a Shot from a Scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier of the Scene containing the Shot</p></li>
+<li><p><strong>shot_id</strong> (<em>str</em>) – identifier of the Shot to delete</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.rename_scene_identifier">
+<span class="sig-name descname"><span class="pre">rename_scene_identifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_identifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.rename_scene_identifier" title="Link to this definition"></a></dt>
+<dd><p>Rename a Scene’s identifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – current identifier of the Scene to rename</p></li>
+<li><p><strong>new_identifier</strong> (<em>str</em>) – new identifier to assign to the Scene</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the final renamed Scene identifier</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.rename_shot_identifier">
+<span class="sig-name descname"><span class="pre">rename_shot_identifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shot_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_identifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.rename_shot_identifier" title="Link to this definition"></a></dt>
+<dd><p>Rename a Shot’s identifier within a Scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier of the Scene containing the Shot</p></li>
+<li><p><strong>shot_id</strong> (<em>str</em>) – current identifier of the Shot to rename</p></li>
+<li><p><strong>new_identifier</strong> (<em>str</em>) – new identifier to assign to the Shot</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the final renamed Shot identifier</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.activate_scene_and_shot">
+<span class="sig-name descname"><span class="pre">activate_scene_and_shot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shot_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author_in_session_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.activate_scene_and_shot" title="Link to this definition"></a></dt>
+<dd><p>Activate a Scene and Shot as the current editing context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier of the Scene to activate</p></li>
+<li><p><strong>shot_id</strong> (<em>str</em><em> | </em><em>None</em>) – identifier of the Shot to activate; omit to target the Scene with no Shot</p></li>
+<li><p><strong>author_in_session_layer</strong> (<em>bool</em>) – if True, author the current Scene/Shot selection in the
+session layer; if False, author in the currently selected edit target</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.get_scene_names">
+<span class="sig-name descname"><span class="pre">get_scene_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.get_scene_names" title="Link to this definition"></a></dt>
+<dd><p>Get the list of Scene identifiers in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the Scene identifiers</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.get_shot_names">
+<span class="sig-name descname"><span class="pre">get_shot_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.get_shot_names" title="Link to this definition"></a></dt>
+<dd><p>Get the list of Shot identifiers in a Scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p></li>
+<li><p><strong>scene_id</strong> (<em>str</em>) – identifier of the Scene</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the Shot identifiers</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.dimension.project.project.get_current_scene_and_shot">
+<span class="sig-name descname"><span class="pre">get_current_scene_and_shot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.dimension.project.project.get_current_scene_and_shot" title="Link to this definition"></a></dt>
+<dd><p>Get the currently active Scene and Shot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stage</strong> (<em>StageHandler</em>) – the project StageHandler</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a <code class="docutils literal notranslate"><span class="pre">(scene_id,</span> <span class="pre">shot_id)</span></code> tuple</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="primitive.html" class="btn btn-neutral float-left" title="substance3d.api.primitive" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="variant.html" class="btn btn-neutral float-right" title="substance3d.api.variant" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Adobe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

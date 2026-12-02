@@ -46,6 +46,7 @@
 <li class="toctree-l1"><a class="reference internal" href="api/branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -60,6 +61,9 @@
 <li class="toctree-l1"><a class="reference internal" href="api/utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -296,6 +300,35 @@ decoded metadata with a requested space.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="substance3d.api.image.image.compose_from_backplate">
+<span class="sig-name descname"><span class="pre">compose_from_backplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rendered_image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.image.image.compose_from_backplate" title="Link to this definition"></a></dt>
+<dd><p>Composite a rendered image with the stage’s background color and camera backplate.</p>
+<p>Render with <code class="docutils literal notranslate"><span class="pre">environment_background=False</span></code> and without <code class="docutils literal notranslate"><span class="pre">background_image</span></code>
+to avoid compositing the background twice. The input must use premultiplied
+alpha; the native compositor handles color-space conversion and returns a
+linear image. Its dimensions define the output frame.</p>
+<p>This does not render, activate a shot, or change camera framing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The stage whose active RenderSettings supply the background color.</p></li>
+<li><p><strong>rendered_image</strong> (<a class="reference internal" href="#substance3d.api.image.image.Image" title="substance3d.api.image.image.Image"><em>Image</em></a>) – The foreground image returned by renderer.render().</p></li>
+<li><p><strong>camera</strong> (<em>PrimHandler</em>) – The camera used for rendering, belonging to the given stage.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The composed image, including the backplate’s translation, rotation and scale.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If the native compositor cannot produce an image.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#substance3d.api.image.image.Image" title="substance3d.api.image.image.Image"><em>Image</em></a></p>
 </dd>
 </dl>
 </dd></dl>

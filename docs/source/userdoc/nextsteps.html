@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../api/branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -62,6 +63,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../api/utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul class="current">
@@ -138,9 +142,9 @@
 <h1>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h1>
 <section id="basic-example-create-a-contact-sheet">
 <h2>Basic Example: Create a contact sheet<a class="headerlink" href="#basic-example-create-a-contact-sheet" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/image.html#module-substance3d.api.image.image"><span class="std std-ref">image</span></a>, <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/material.html#substance3d-api-material"><span class="std std-ref">material</span></a>,
+<p>API Modules : <a class="reference internal" href="../api/image.html#module-substance3d.api.image.image"><span class="std std-ref">image</span></a>, <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="../api/material.html#module-substance3d.api.material.material"><span class="std std-ref">material</span></a>,
 <a class="reference internal" href="../api/renderer.html#substance3d-api-renderer"><span class="std std-ref">renderer</span></a>, <a class="reference internal" href="../api/transform.html#module-substance3d.api.transform.transform"><span class="std std-ref">transform</span></a>,
-<a class="reference internal" href="../api/camera.html#substance3d-api-camera"><span class="std std-ref">camera</span></a>, <a class="reference internal" href="../api/light.html#substance3d-api-light"><span class="std std-ref">light</span></a></p>
+<a class="reference internal" href="../api/camera.html#module-substance3d.api.camera.camera"><span class="std std-ref">camera</span></a>, <a class="reference internal" href="../api/light.html#module-substance3d.api.light.light"><span class="std std-ref">light</span></a></p>
 <p>Let’s use everything we’ve learned in Getting Started from the beginning and save the result as a contact-sheet.
 The next snippet shows how to render an asset with some material variation,
 render images and save them as contact-sheet:</p>
@@ -255,7 +259,7 @@ Branch Schema</p>
 </section>
 <section id="eclair-renderer">
 <h2>Eclair renderer<a class="headerlink" href="#eclair-renderer" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/material.html#substance3d-api-material"><span class="std std-ref">material</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/material.html#module-substance3d.api.material.material"><span class="std std-ref">material</span></a></p>
 <p>Eclair is a renderer developed by Adobe and shipped with SSCA. SSCA integrates the hydra-delegate version of
 Eclair to easily use and render any USD scene.</p>
 <p>When creating a material with SSCA, an <code class="docutils literal notranslate"><span class="pre">OpenPBR</span></code> shader is created that Eclair
@@ -712,7 +716,7 @@ or <code class="docutils literal notranslate"><span class="pre">material.create_
 </section>
 <section id="statistics-collectors">
 <h2>Statistics Collectors<a class="headerlink" href="#statistics-collectors" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/material.html#substance3d-api-material"><span class="std std-ref">stats</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/material.html#module-substance3d.api.material.material"><span class="std std-ref">stats</span></a></p>
 <p><code class="docutils literal notranslate"><span class="pre">stats.collect_stats()</span></code> from the <code class="docutils literal notranslate"><span class="pre">stats</span></code> module allows you to quickly get native statistics of any scene/object/list of objects, like the number of triangles or the bounding box size.</p>
 <p>Example :</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">collect_stats</span><span class="p">(</span><span class="n">scn</span><span class="p">)</span>
@@ -1013,7 +1017,7 @@ These additional keys let you add import parameters when importing a file in you
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.catpart</span></code>, <code class="docutils literal notranslate"><span class="pre">.catproduct</span></code>, <code class="docutils literal notranslate"><span class="pre">.catshape</span></code>, <code class="docutils literal notranslate"><span class="pre">.cgr</span></code>, <code class="docutils literal notranslate"><span class="pre">.dae</span></code>, <code class="docutils literal notranslate"><span class="pre">.dlv</span></code>, </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.dwf</span></code>, <code class="docutils literal notranslate"><span class="pre">.dwfx</span></code>, <code class="docutils literal notranslate"><span class="pre">.dxf</span></code>, <code class="docutils literal notranslate"><span class="pre">.exp</span></code>, <code class="docutils literal notranslate"><span class="pre">.iam</span></code>, <code class="docutils literal notranslate"><span class="pre">.ifc</span></code>, <code class="docutils literal notranslate"><span class="pre">.ifczip</span></code>, <code class="docutils literal notranslate"><span class="pre">.iges</span></code>,</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.igs</span></code>, <code class="docutils literal notranslate"><span class="pre">.ipt</span></code>, <code class="docutils literal notranslate"><span class="pre">.jt</span></code>, <code class="docutils literal notranslate"><span class="pre">.mf1</span></code>, <code class="docutils literal notranslate"><span class="pre">.model</span></code>, <code class="docutils literal notranslate"><span class="pre">.neu</span></code>, <code class="docutils literal notranslate"><span class="pre">.par</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>,</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">.pkg</span></code>, <code class="docutils literal notranslate"><span class="pre">.prc</span></code>, <code class="docutils literal notranslate"><span class="pre">.prt</span></code>, <code class="docutils literal notranslate"><span class="pre">.psm</span></code>, <code class="docutils literal notranslate"><span class="pre">.pwd</span></code>, <code class="docutils literal notranslate"><span class="pre">.rfa</span></code>, <code class="docutils literal notranslate"><span class="pre">.sab</span></code>, <code class="docutils literal notranslate"><span class="pre">.sat</span></code>, </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">.pkg</span></code>, <code class="docutils literal notranslate"><span class="pre">.prc</span></code>, <code class="docutils literal notranslate"><span class="pre">.prt</span></code>, <code class="docutils literal notranslate"><span class="pre">.psm</span></code>, <code class="docutils literal notranslate"><span class="pre">.pwd</span></code>, <code class="docutils literal notranslate"><span class="pre">.sab</span></code>, <code class="docutils literal notranslate"><span class="pre">.sat</span></code>, </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.session</span></code>, <code class="docutils literal notranslate"><span class="pre">.sldasm</span></code>, <code class="docutils literal notranslate"><span class="pre">.sldprt</span></code>, <code class="docutils literal notranslate"><span class="pre">.step</span></code>, <code class="docutils literal notranslate"><span class="pre">.stp</span></code>, <code class="docutils literal notranslate"><span class="pre">.stpx</span></code>, <code class="docutils literal notranslate"><span class="pre">.stpxz</span></code>, </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.stpz</span></code>, <code class="docutils literal notranslate"><span class="pre">.u3d</span></code>, <code class="docutils literal notranslate"><span class="pre">.unv</span></code>, <code class="docutils literal notranslate"><span class="pre">.vda</span></code>, <code class="docutils literal notranslate"><span class="pre">.vrml</span></code>, <code class="docutils literal notranslate"><span class="pre">.wrl</span></code>, <code class="docutils literal notranslate"><span class="pre">.x_b</span></code>, <code class="docutils literal notranslate"><span class="pre">.x_t</span></code>,</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">.xas</span></code>, <code class="docutils literal notranslate"><span class="pre">.xmt</span></code>, <code class="docutils literal notranslate"><span class="pre">.xmt_txt</span></code>, <code class="docutils literal notranslate"><span class="pre">.xpr</span></code></div>
@@ -1125,7 +1129,7 @@ Now let’s use <code class="docutils literal notranslate"><span class="pre">sce
 </section>
 <section id="add-thumbnails-to-your-scene">
 <h2>Add thumbnails to your scene<a class="headerlink" href="#add-thumbnails-to-your-scene" title="Link to this heading"></a></h2>
-<p>API Modules : <a class="reference internal" href="../api/thumbnails.html#substance3d-api-thumbnails"><span class="std std-ref">thumbnails</span></a>, <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a></p>
+<p>API Modules : <a class="reference internal" href="../api/thumbnails.html#module-substance3d.api.thumbnails.thumbnails"><span class="std std-ref">thumbnails</span></a>, <a class="reference internal" href="../api/scene.html#module-substance3d.api.scene.scene"><span class="std std-ref">scene</span></a></p>
 <p>Thumbnails provide visual previews for USD assets, making them easier to browse and identify
 in asset catalogs, DCC integrations, and automation pipelines. The <code class="docutils literal notranslate"><span class="pre">thumbnails</span></code> module lets
 you render, attach, retrieve, and remove thumbnail images for scenes and individual prims.</p>

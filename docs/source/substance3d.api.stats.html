@@ -46,6 +46,7 @@
 <li class="toctree-l1"><a class="reference internal" href="api/branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -60,6 +61,9 @@
 <li class="toctree-l1"><a class="reference internal" href="api/utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -112,12 +116,13 @@
 <span id="substance3d-api-stats-stats-module"></span><h2>substance3d.api.stats.stats module<a class="headerlink" href="#module-substance3d.api.stats.stats" title="Link to this heading"></a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.stats.stats.collect_stats">
-<span class="sig-name descname"><span class="pre">collect_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_collectors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.stats.stats.collect_stats" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">collect_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_collectors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.stats.stats.collect_stats" title="Link to this definition"></a></dt>
 <dd><p>Get stats for all the given argument, which can be a scene, an object or a list of objects</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>entity</strong> (<em>StageHandler</em><em> | </em><em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – a scene, an object or a list of objects</p></li>
+<li><p><strong>handlers</strong> (<em>StageHandler</em><em> | </em><em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – what to collect stats on: a StageHandler for the whole stage, a prim,
+or a list of prims</p></li>
 <li><p><strong>user_collectors</strong> (<em>list</em><em>[</em><em>BaseCollector</em><em>]</em>) – add user collector to get stats that not supported by default.
 Collector must be a class which inherits of <cite>stats.context.BaseCollector</cite>. See examples in <cite>stats.collectors</cite>.</p></li>
 <li><p><strong>print_results</strong> – if True a json dump will be printed</p></li>

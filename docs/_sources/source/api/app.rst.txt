@@ -1,0 +1,6 @@
+substance3d.api.app
+-------------------
+.. automodule:: substance3d.api.app
+    :members:
+    :show-inheritance:
+    :member-order: bysource

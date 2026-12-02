@@ -1,7 +1,7 @@
 Substance3d Release Notes
 =========================
 
-1.9.0 (2026/10/26)
+1.10.0 (2026/11/27)
 +++++
 
 Breaking Changes
@@ -11,6 +11,39 @@ Breaking Changes
 - [Utility] ``utility.session_editing()``, ``utility.calculate_bbox()``, ``utility.calculate_bbox_midpoint()`` and ``utility.bbox_info()`` follow the same renaming (``scn``/``scene`` -> ``stage_handler``, ``objects`` -> ``prim_handlers``), with the same ``SBS3D_DEPRECATED_FEATURES`` fallback
 - [Image] With the OpenImageIO 3.1.14 upgrade, ``image.color_space()`` can return a configured alias (e.g. ``srgb_rec709_scene``) instead of ``"sRGB"``. Comparing the result with ``==`` may fail, use ``image.are_color_spaces_equivalent()`` instead
 - [Mesh Processing] The class-based ``*Op`` operators and ``mesh_processing.process()`` are kept for backward compatibility but are superseded by the new direct functions (see Added) and will be deprecated and removed in a future release
+
+General
+-------
+- [General] SSCA now ships directly in Developer Sandbox software
+
+Added
+-----
+
+- [Image] Added `image.compose_from_backplate(stage_handler, rendered_image, camera)` to composite a rendered image with the stage's background color and the camera's backplate.
+- [Renderer] Added wireframe rendering support to `renderer.render()`, using the new `renderer.passes.WIREFRAME` pass (``passes=[renderer.passes.WIREFRAME]``). The wireframe is rendered with the Vizzle renderer and returned under the ``"wireframe"`` key; its line width and color are configured through `render_settings.adobe.wireframe`.
+- [Scene] Added an `instanceable` keyword argument to `scene.add_reference()`, to improve performance when a same asset is referenced several time. (i.e. same references added to the scene in different places will be loaded only once if `instanceable=True` is set.)
+- [Primitive] New `primitive.point_instancer(parent, prim_handlers, positions, identifier=..., orientations=None, scales=None)` function to create a USD PointInstancer with one occurrence per source prim and position.
+
+Fixed
+-----
+
+- [General] Fixed `TypeError` failures from an invalid `DEFAULT_TIMECODE` after initialization errors, including when creating cameras for Z-up assets.
+- [Renderer] Fixed `renderer.get_render_settings(create_new=False)` raising `IndexError` instead of returning `None` when the stage has no RenderSettings.
+- [Renderer] Fixed `renderer.render()` resolution overrides persisting into subsequent renders.
+- [Renderer] Fixed a crash on Linux amd64 when rendering with 32-bit float RGB HDRI environment textures.
+- [Renderer] Fixed missing `camera.set_backplate()` backgrounds in Linux render output.
+- [Packaging] Fixed green renders on macOS caused by a missing default IBL.
+
+1.9.0 (2026/10/26)
++++++
+
+Breaking Changes
+---------------
+- [Material] The legacy ``rotation`` argument in ``material.set_triplanar_transform()`` is deprecated and will be removed in a future release
+- [Scene] Parameters of type ``StageHandler`` / ``PrimHandler`` were renamed after their type: ``scene`` -> ``stage_handler``, ``object`` -> ``prim_handler``, ``objects`` -> ``prim_handlers``, ``default_object`` -> ``target``, ``filename`` -> ``reference_path`` and ``materials_root_path`` -> ``material_name``. Affected functions: ``scene.save()``, ``scene.set_upaxis()``, ``scene.set_default()``, ``scene.get_default()``, ``scene.delete()``, ``scene.set_visibility()``, ``scene.local_to_reference()``, ``scene.add_reference()`` and ``material.create_from_reference()``. Positional calls are unaffected; calls using the old keyword names now raise ``TypeError``. However, ``scene.add_reference(default_object=...)`` ignores the old keyword with a logged warning and can reference the file's default prim instead of the requested prim. Replace ``default_object`` with ``target`` to preserve the selection. Set ``SBS3D_DEPRECATED_FEATURES=True`` before importing ``substance3d.api`` to restore the old keyword names; each call then emits a deprecation warning
+- [Utility] ``utility.session_editing()``, ``utility.calculate_bbox()``, ``utility.calculate_bbox_midpoint()`` and ``utility.bbox_info()`` follow the same renaming (``scn``/``scene`` -> ``stage_handler``, ``objects`` -> ``prim_handlers``), with the same ``SBS3D_DEPRECATED_FEATURES`` fallback
+- [Image] With the OpenImageIO 3.1.14 upgrade, ``image.color_space()`` can return a configured alias (e.g. ``srgb_rec709_scene``) instead of ``"sRGB"``. Comparing the result with ``==`` may fail, use ``image.are_color_spaces_equivalent()`` instead
+- [Mesh Processing] The class-based ``*Op`` operators and ``mesh_processing.process()`` are deprecated and emit deprecation messages. They are kept for backward compatibility but are superseded by the new direct functions (see Added) and will be removed in a future release
 
 General
 -------
@@ -34,6 +67,7 @@ Fixed
 - [Material] ``material.set_triplanar_transform(rotation=...)`` handles an existing but valueless ``triplanarRotationXYZ`` input by defaulting X/Z to zero
 - [Mesh Processing] ``RemoveTJunctionsOp`` no longer creates zero-area surface facets on CAD-ingested meshes (fix via Lagrange 6.49.0)  
 - [File Formats] T-junction fans on CAD-tessellated meshes no longer produce holes or invalid geometry in converted assets  
+- [Batch Renderer] Fixed an issue where batch render could crash when not accessing GPU resources correctly
 
 1.8.0 (2026/09/30)
 +++++

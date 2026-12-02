@@ -1,5 +1,9 @@
 substance3d.api.renderer
 ------------------------
+
+API reference
+=============
+
 .. automodule:: substance3d.api.renderer.renderer
     :members:
     :show-inheritance:

@@ -55,6 +55,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -69,6 +70,9 @@
 <li class="toctree-l1"><a class="reference internal" href="utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -146,7 +150,7 @@ will be applied on the current scene’s layer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>StageHandler</em>) – the scene from where the branch is applied</p></li>
+<li><p><strong>parent</strong> (<em>StageHandler</em>) – the stage from where the branch is applied</p></li>
 <li><p><strong>identifier</strong> (<em>str</em>) – the branch’s identifier</p></li>
 <li><p><strong>comment</strong> (<em>str</em>) – add a comment for this branch, if the branch is save as file the comment will show-up as stage metadata</p></li>
 </ul>
@@ -164,7 +168,7 @@ will be applied on the current scene’s layer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>StageHandler</em>) – the scene where the branch is applied</p></li>
+<li><p><strong>parent</strong> (<em>StageHandler</em>) – the stage where the branch is applied</p></li>
 <li><p><strong>identifier</strong> (<em>str</em>) – the branch’s identifier</p></li>
 </ul>
 </dd>
@@ -181,7 +185,7 @@ will be applied on the current scene’s layer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent</strong> (<em>StageHandler</em>) – the scene where the branch is applied</p></li>
+<li><p><strong>parent</strong> (<em>StageHandler</em>) – the stage where the branch is applied</p></li>
 <li><p><strong>identifier</strong> (<em>str</em>) – the branch’s identifier</p></li>
 <li><p><strong>filename</strong> (<em>str</em><em> | </em><em>Path</em>) – a correct filename, supported extension usd, usdc, usda</p></li>
 <li><p><strong>apply</strong> (<em>bool</em>) – if True the saved file will be added to the current scene layer stack</p></li>
@@ -196,7 +200,7 @@ will be applied on the current scene’s layer.</p>
 <dd><p>Get a list of scene branch identifiers for the given scene</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<em>StageHandler</em>) – the scene where the branches are apply</p>
+<dd class="field-odd"><p><strong>parent</strong> (<em>StageHandler</em>) – the stage where the branches are applied</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>list</p>
@@ -210,7 +214,7 @@ will be applied on the current scene’s layer.</p>
 <dd><p>Get the StageHandler of the scene branch’s stage current target</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parent</strong> (<em>StageHandler</em>) – the the scene where the branches are apply</p>
+<dd class="field-odd"><p><strong>parent</strong> (<em>StageHandler</em>) – the stage where the branches are applied</p>
 </dd>
 </dl>
 </dd></dl>

@@ -1,0 +1,6 @@
+substance3d.dimension.project
+-----------------------------
+.. automodule:: substance3d.dimension.project.project
+    :members:
+    :show-inheritance:
+    :member-order: bysource

@@ -46,6 +46,7 @@
 <li class="toctree-l1"><a class="reference internal" href="api/branch.html">substance3d.api.scene.branch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/animation.html">substance3d.api.scene.animation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/primitive.html">substance3d.api.primitive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/project.html">substance3d.dimension.project</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/variant.html">substance3d.api.variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/export.html">substance3d.api.export</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/thumbnails.html">substance3d.api.thumbnails</a></li>
@@ -60,6 +61,9 @@
 <li class="toctree-l1"><a class="reference internal" href="api/utility.html">substance3d.api.utility</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/mesh_processing.html">substance3d.api.mesh_processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/stats.html">substance3d.api.stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/app.html">substance3d.api.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html">substance3d.api.plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/plugin.html#substance3d-api-plugin-panel">substance3d.api.plugin.panel</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">User Manual:</span></p>
 <ul>
@@ -122,7 +126,7 @@
 <dt class="field-odd">Example<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
 </dl>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tr</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="n">my_cube</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tr</span> <span class="o">=</span> <span class="n">Transformer</span><span class="p">(</span><span class="n">my_cube</span><span class="p">)</span>
 <span class="c1"># move the cube by adding values</span>
 <span class="n">tr</span><span class="o">.</span><span class="n">translate</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="c1"># move the cube by subtract values</span>
@@ -225,11 +229,11 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.Transformer.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.Transformer.__init__" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.Transformer.__init__" title="Link to this definition"></a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>prim</strong> (<em>PrimHandler</em>)</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>)</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>)</p></li>
 </ul>
 </dd>
@@ -255,13 +259,13 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.align_objects">
-<span class="sig-name descname"><span class="pre">align_objects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor.CENTER</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.align_objects" title="Link to this definition"></a></dt>
-<dd><p>Align given objects along the given axis.
+<span class="sig-name descname"><span class="pre">align_objects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor.CENTER</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.align_objects" title="Link to this definition"></a></dt>
+<dd><p>Align given prim handlers along the given axis.
 Change ‘anchor’ argument to choose which object’s anchor is aligned.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A xformable PrimHandler list</p></li>
+<li><p><strong>prim_handlers</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A xformable PrimHandler list</p></li>
 <li><p><strong>anchor</strong> (<a class="reference internal" href="#substance3d.api.transform.transform_utilities.Anchor" title="substance3d.api.transform.transform_utilities.Anchor"><em>Anchor</em></a>) – An <cite>Anchor</cite> value</p></li>
 <li><p><strong>axis</strong> (<em>str</em>) – ‘x’, ‘y’ or ‘z’</p></li>
 <li><p><strong>distribute</strong> (<em>bool</em>) – if True the object will be uniformly distributed</p></li>
@@ -272,13 +276,13 @@ Change ‘anchor’ argument to choose which object’s anchor is aligned.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.bake_transforms">
-<span class="sig-name descname"><span class="pre">bake_transforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clean_unused_transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.bake_transforms" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">bake_transforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clean_unused_transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.bake_transforms" title="Link to this definition"></a></dt>
 <dd><p>Create a local matrix transformation from all the Ops present in xformOpOrder.
 If an Op is animated, a matrix will be created for each time sample.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to be baked</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to be baked</p></li>
 <li><p><strong>clean_unused_transform</strong> (<em>bool</em>) – if True the Op properties will be removed, if the given object comes from a reference
 the deleted properties will be modified in memory and only saved as when <cite>flat=True</cite> (referenced files will not be modified)</p></li>
 </ul>
@@ -288,23 +292,23 @@ the deleted properties will be modified in memory and only saved as when <cite>f
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.clean_unused_transforms">
-<span class="sig-name descname"><span class="pre">clean_unused_transforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.clean_unused_transforms" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">clean_unused_transforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.clean_unused_transforms" title="Link to this definition"></a></dt>
 <dd><p>Remove xform ops not present in xformOpOrder. If the given object comes from a reference
 the deleted properties will be modified in memory and only saved when <cite>flat=True</cite> (referenced files will not be modified)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to be baked</p>
+<dd class="field-odd"><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to be baked</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.clear_transform">
-<span class="sig-name descname"><span class="pre">clear_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.clear_transform" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">clear_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.clear_transform" title="Link to this definition"></a></dt>
 <dd><p>Remove all transform properties used by operator order.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to clear transform</p>
+<dd class="field-odd"><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to clear transform</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the object</p>
@@ -326,12 +330,12 @@ the deleted properties will be modified in memory and only saved when <cite>flat
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.distribute_objects">
-<span class="sig-name descname"><span class="pre">distribute_objects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.distribute_objects" title="Link to this definition"></a></dt>
-<dd><p>Distribute given objects uniformly between the two given points</p>
+<span class="sig-name descname"><span class="pre">distribute_objects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.distribute_objects" title="Link to this definition"></a></dt>
+<dd><p>Distribute given prim handlers uniformly between the two given points</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A xformable PrimHandler list</p></li>
+<li><p><strong>prim_handlers</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A xformable PrimHandler list</p></li>
 <li><p><strong>start</strong> (<em>tuple</em>) – start point (x, y, z)</p></li>
 <li><p><strong>end</strong> (<em>tuple</em>) – end point (x, y, z)</p></li>
 </ul>
@@ -341,32 +345,32 @@ the deleted properties will be modified in memory and only saved when <cite>flat
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_local_transform">
-<span class="sig-name descname"><span class="pre">get_local_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_local_transform" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_local_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_local_transform" title="Link to this definition"></a></dt>
 <dd><p>Get the decomposed transform of a Primhandler in local space</p>
-<p>param: obj: The primitive to get the transform of
-param: timecode: The timecode of the objects transform
-Returns: A tuple of the translation, rotation and scale</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>)</p></li>
-<li><p><strong>timecode</strong> (<em>float</em>)</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – The prim to get the transform of</p></li>
+<li><p><strong>timecode</strong> (<em>float</em>) – The timecode of the objects transform</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>tuple[tuple, tuple, tuple]</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple of the translation, rotation and scale</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[tuple, tuple, tuple]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_rotate">
-<span class="sig-name descname"><span class="pre">get_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_matrix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_rotate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_matrix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_rotate" title="Link to this definition"></a></dt>
 <dd><p>Get rotate values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get values</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get values</p></li>
 <li><p><strong>from_matrix</strong> (<em>bool</em>) – if True the rotation will be extracted from the local matrix otherwise the first rotation
 Op values will be returned</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s values</p></li>
@@ -383,12 +387,12 @@ Op values will be returned</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_rotate_pivot">
-<span class="sig-name descname"><span class="pre">get_rotate_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_rotate_pivot" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_rotate_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_rotate_pivot" title="Link to this definition"></a></dt>
 <dd><p>Get rotate pivot values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get values</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get values</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s values</p></li>
 </ul>
 </dd>
@@ -403,12 +407,12 @@ Op values will be returned</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_scale">
-<span class="sig-name descname"><span class="pre">get_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_scale" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_scale" title="Link to this definition"></a></dt>
 <dd><p>Get scale values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get values</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get values</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s values</p></li>
 </ul>
 </dd>
@@ -423,12 +427,12 @@ Op values will be returned</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_scale_pivot">
-<span class="sig-name descname"><span class="pre">get_scale_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_scale_pivot" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_scale_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_scale_pivot" title="Link to this definition"></a></dt>
 <dd><p>Get scale pivot values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get values</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get values</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s values</p></li>
 </ul>
 </dd>
@@ -443,12 +447,12 @@ Op values will be returned</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_translate">
-<span class="sig-name descname"><span class="pre">get_translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_translate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_translate" title="Link to this definition"></a></dt>
 <dd><p>Get translate values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to translate</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to translate</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s values</p></li>
 </ul>
 </dd>
@@ -463,72 +467,72 @@ Op values will be returned</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.get_world_transform">
-<span class="sig-name descname"><span class="pre">get_world_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_world_transform" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_world_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.get_world_transform" title="Link to this definition"></a></dt>
 <dd><p>Get the decomposed transform of a Primhandler in world space</p>
-<p>param: obj: The primitive to get the transform of
-param: timecode: The timecode of the objects transform
-Returns: A tuple of the translation, rotation and scale</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>)</p></li>
-<li><p><strong>timecode</strong> (<em>float</em>)</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – The prim to get the transform of</p></li>
+<li><p><strong>timecode</strong> (<em>float</em>) – The timecode of the objects transform</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>tuple[tuple, tuple, tuple]</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple of the translation, rotation and scale</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[tuple, tuple, tuple]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.move_pivot_to_ground">
-<span class="sig-name descname"><span class="pre">move_pivot_to_ground</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_pivot_to_ground" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">move_pivot_to_ground</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_pivot_to_ground" title="Link to this definition"></a></dt>
 <dd><p>Move the given object(s) so the manipulation pivot lands on the ground. A single object
 is anchored on its own pivot; a list is moved as a group anchored on the centroid of the
-objects’ origins (matching the on-screen manipulator), retaining their relative positions.</p>
+prim handlers’ origins (matching the on-screen manipulator), retaining their relative positions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
+<dd class="field-odd"><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.move_pivot_to_origin">
-<span class="sig-name descname"><span class="pre">move_pivot_to_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_pivot_to_origin" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">move_pivot_to_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_pivot_to_origin" title="Link to this definition"></a></dt>
 <dd><p>Move the given object(s) so the manipulation pivot lands at the origin. A single object is
 anchored on its own pivot; a list is moved as a group anchored on the centroid of the
-objects’ origins (matching the on-screen manipulator), retaining their relative positions.</p>
+prim handlers’ origins (matching the on-screen manipulator), retaining their relative positions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
+<dd class="field-odd"><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.move_to_ground">
-<span class="sig-name descname"><span class="pre">move_to_ground</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_to_ground" title="Link to this definition"></a></dt>
-<dd><p>Move the given object(s) to the ground. If a list of objects is provided
+<span class="sig-name descname"><span class="pre">move_to_ground</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_to_ground" title="Link to this definition"></a></dt>
+<dd><p>Move the given object(s) to the ground. If a list of prim handlers is provided
 they will be moved as a group and retain their relative positions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
+<dd class="field-odd"><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.move_to_origin">
-<span class="sig-name descname"><span class="pre">move_to_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor.BOTTOM</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_to_origin" title="Link to this definition"></a></dt>
-<dd><p>Move the given object(s) to the origin. If a list of objects is provided
+<span class="sig-name descname"><span class="pre">move_to_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor.BOTTOM</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.move_to_origin" title="Link to this definition"></a></dt>
+<dd><p>Move the given object(s) to the origin. If a list of prim handlers is provided
 they will be moved as a group and retain their relative positions.
 Change ‘anchor’ argument to choose which object’s anchor is at the origin</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p></li>
+<li><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – A list or a single xformable PrimHandler</p></li>
 <li><p><strong>anchor</strong> (<a class="reference internal" href="#substance3d.api.transform.transform_utilities.Anchor" title="substance3d.api.transform.transform_utilities.Anchor"><em>Anchor</em></a>) – An <cite>Anchor</cite> value</p></li>
 </ul>
 </dd>
@@ -537,13 +541,13 @@ Change ‘anchor’ argument to choose which object’s anchor is at the origin<
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.rotate">
-<span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.rotate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.rotate" title="Link to this definition"></a></dt>
 <dd><p>Rotate the given object by the given vector value, if a rotate operator already exists the given vector will be added
 or append as new operator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to rotate</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to rotate</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>)</p></li>
 </ul>
@@ -559,13 +563,13 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.scale">
-<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.scale" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.scale" title="Link to this definition"></a></dt>
 <dd><p>Scale the given object by the given vector value, if a scale operator already exists the given vector will be added
 or append as new operator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to scale</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to scale</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -581,13 +585,13 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.set_rotate">
-<span class="sig-name descname"><span class="pre">set_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_rotate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_rotate" title="Link to this definition"></a></dt>
 <dd><p>Set rotate values, if a rotate operator already exists the existing values will be replaced by the given ones.
 In opposition to <cite>transform.rotate</cite> that add given vector to the existing operator values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to rotate</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to rotate</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -603,13 +607,13 @@ In opposition to <cite>transform.rotate</cite> that add given vector to the exis
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.set_rotate_pivot">
-<span class="sig-name descname"><span class="pre">set_rotate_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_rotate_pivot" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_rotate_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_rotate_pivot" title="Link to this definition"></a></dt>
 <dd><p>Set a rotate pivot for the given object, in this case a rotate pivot is an invert transformation that allow
 to rotate the object from somewhere other than the origin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to apply a rotate pivot</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to apply a rotate pivot</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value of the rotate pivot position</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -625,13 +629,13 @@ to rotate the object from somewhere other than the origin.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.set_scale">
-<span class="sig-name descname"><span class="pre">set_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_scale" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_scale" title="Link to this definition"></a></dt>
 <dd><p>Set scale values, if a scale operator already exists the existing values will be replaced by the given ones.
 In opposition to <cite>transform.scale</cite> that add given vector to the existing operator values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get values</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get values</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -647,13 +651,13 @@ In opposition to <cite>transform.scale</cite> that add given vector to the exist
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.set_scale_pivot">
-<span class="sig-name descname"><span class="pre">set_scale_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_scale_pivot" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_scale_pivot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_scale_pivot" title="Link to this definition"></a></dt>
 <dd><p>Set a scale pivot for the given object, in this case a scale pivot is an invert transformation that allow
 to scale the object from somewhere other than the origin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to apply a scale pivot</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to apply a scale pivot</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value of the scale pivot position</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -669,13 +673,13 @@ to scale the object from somewhere other than the origin.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.set_translate">
-<span class="sig-name descname"><span class="pre">set_translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_translate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.set_translate" title="Link to this definition"></a></dt>
 <dd><p>Set translate values, if a translate operator already exists the existing values will be replaced by the given ones.
 In opposition to <cite>transform.translate</cite> that add given vector to the existing operator values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to translate</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to translate</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -691,13 +695,13 @@ In opposition to <cite>transform.translate</cite> that add given vector to the e
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.translate">
-<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.translate" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.translate" title="Link to this definition"></a></dt>
 <dd><p>Translate the given object by the given vector value, if a translate operator already exists the given vector will be added
 or append as new operator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to translate</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to translate</p></li>
 <li><p><strong>value</strong> (<em>tuple</em><em> | </em><em>list</em>) – the vector value to move the object, list or tuple of three floats</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to move the object</p></li>
 </ul>
@@ -713,11 +717,11 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform.xform_context">
-<span class="sig-name descname"><span class="pre">xform_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.xform_context" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">xform_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform.xform_context" title="Link to this definition"></a></dt>
 <dd><p>Context manager to save and re-apply incompatible ops for xformAPI</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>obj</strong> (<em>PrimHandler</em>)</p>
+<dd class="field-odd"><p><strong>prim_handler</strong> (<em>PrimHandler</em>)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -789,13 +793,13 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.bbox_info">
-<span class="sig-name descname"><span class="pre">bbox_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.bbox_info" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">bbox_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.bbox_info" title="Link to this definition"></a></dt>
 <dd><p>Return an info dict about bounding box size calculated from given arguments</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scene</strong> (<em>StageHandler</em>) – The current scene</p></li>
-<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – an object or a list of objects from which to compute the bbox info, if None then the whole scene will be used</p></li>
+<li><p><strong>stage_handler</strong> (<em>StageHandler</em>) – The current stage</p></li>
+<li><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>] </em><em>| </em><em>None</em>) – a prim or a list of prims from which to compute the bbox info, if None then the whole stage will be used</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box info</p></li>
 </ul>
@@ -819,12 +823,12 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.calculate_bbox">
-<span class="sig-name descname"><span class="pre">calculate_bbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox" title="Link to this definition"></a></dt>
-<dd><p>Calculate a bounding box surrounding all the objects passed in</p>
+<span class="sig-name descname"><span class="pre">calculate_bbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox" title="Link to this definition"></a></dt>
+<dd><p>Calculate a bounding box surrounding all the prim handlers passed in</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the objects used to calculate the bounding box</p></li>
+<li><p><strong>prim_handlers</strong> (<em>PrimHandler</em><em> | </em><em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the prim(s) used to calculate the bounding box</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box</p></li>
 </ul>
@@ -840,12 +844,12 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.calculate_bbox_midpoint">
-<span class="sig-name descname"><span class="pre">calculate_bbox_midpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox_midpoint" title="Link to this definition"></a></dt>
-<dd><p>Calculate the midpoint from the bounding box surrounding all the objects passed in</p>
+<span class="sig-name descname"><span class="pre">calculate_bbox_midpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handlers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_precise_mesh_bbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.calculate_bbox_midpoint" title="Link to this definition"></a></dt>
+<dd><p>Calculate the midpoint from the bounding box surrounding all the prim handlers passed in</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>objects</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the objects used to calculate the bounding box midpoint</p></li>
+<li><p><strong>prim_handlers</strong> (<em>list</em><em>[</em><em>PrimHandler</em><em>]</em>) – the prims used to calculate the bounding box midpoint</p></li>
 <li><p><strong>use_precise_mesh_bbox</strong> (<em>bool</em>) – Use the slower and non-cached version which ensures mesh prims are tight</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to calculate the bounding box midpoint</p></li>
 </ul>
@@ -888,12 +892,12 @@ or append as new operator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="substance3d.api.transform.transform_utilities.get_world_transform_matrix">
-<span class="sig-name descname"><span class="pre">get_world_transform_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Usd.TimeCode.Default().GetValue()'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.get_world_transform_matrix" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_world_transform_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prim_handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timecode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">pxr.Usd.TimeCode.Default.GetValue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#substance3d.api.transform.transform_utilities.get_world_transform_matrix" title="Link to this definition"></a></dt>
 <dd><p>Get world transform matrix of the given object, useful to do a local to world conversion</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> (<em>PrimHandler</em>) – the object to get world transform matrix</p></li>
+<li><p><strong>prim_handler</strong> (<em>PrimHandler</em>) – the prim to get world transform matrix</p></li>
 <li><p><strong>timecode</strong> (<em>float</em>) – the timecode used to get the object’s world transform matrix</p></li>
 </ul>
 </dd>

@@ -93,22 +93,130 @@ Legacy operator API
 
 .. class:: DecimationOp
 
-   Decimate all meshes in the given subtree.
+    Compatibility operator using the original decimation implementation with the
+    same options as ``decimate_v1()``. Its behavior is unchanged by the global
+    deprecation setting. Use the direct ``decimate()`` function for the new
+    detail-preserving implementation.
 
-    .. rubric:: Attributes
 
-    +-----------------------+---------+--------------+--------------------------------------------------------------------------------------------+
-    | **max_facets**        | int     | 10000        | Target maximum number of faces for either a single mesh or the entire scene (sum total of  |
-    |                       |         |              | all mesh face counts).                                                                     |
-    +-----------------------+---------+--------------+--------------------------------------------------------------------------------------------+
-    | **decimation_ratio**  | float   | 0.0          | A ratio for the target number of faces. Overrides max_facets for a single mesh if between  |
-    |                       |         |              | 0.001 and 0.999 (inclusive). Ignored when decimating a scene.                              |
-    +-----------------------+---------+--------------+--------------------------------------------------------------------------------------------+
-    | **preserve_topology** | bool    | True         | Preserve topology of the input mesh. If false, connected components can disappear during   |
-    |                       |         |              | edge collapses, among other topological changes.                                           |
-    +-----------------------+---------+--------------+--------------------------------------------------------------------------------------------+
-    | **angle_threshold**   | float   | 1e-8         | Maximum cos for the angle between two vectors for them to be considered collinear.         |
-    +-----------------------+---------+--------------+--------------------------------------------------------------------------------------------+
+.. function:: decimate(parent, *, max_facets=None, decimation_ratio=None, detail_preservation=None, performance=None, preserve_attributes=None)
+
+    Reduce triangle counts across all meshes in the given subtree using a total
+    triangle budget or ratio and detail-preservation presets. Defaults below apply
+    when options are omitted.
+
+    .. list-table::
+       :header-rows: 1
+
+       * - Parameter
+         - Default
+         - Description
+       * - ``max_facets``
+         - 10000
+         - Positive, best-effort total triangle budget across selected mesh geometries,
+           counted once per instantiated mesh, not per instance. This is a total
+           budget, not a separate budget for each mesh. Meshes without instances
+           are skipped.
+       * - ``decimation_ratio``
+         - 0.0
+         - Fraction of the input triangles to keep after triangulation across the
+           selected meshes. Values in [0.001, 0.999] override ``max_facets``;
+           other values use ``max_facets``. For example, 0.5 keeps about half.
+       * - ``detail_preservation``
+         - ``DecimationDetailPreservation.Medium``
+         - Detail preservation at the specified budget: ``VeryLow``, ``Low``,
+           ``Medium``, ``High``, or ``VeryHigh``. Higher settings favor concentrating
+           the budget in detailed regions; they do not increase the requested
+           triangle count or relax topology checks.
+       * - ``performance``
+         - ``DecimationPerformance.Balanced``
+         - Speed-versus-quality preset: ``Fast``, ``Balanced``, or ``Quality``.
+           ``Fast`` favors speed; ``Quality`` spends more processing time on
+           output quality. This is separate from detail preservation and does not
+           change the triangle budget or topology protection.
+       * - ``preserve_attributes``
+         - True
+         - Preserve supported input mesh attributes (see limitations below). When
+           False, remove input attributes only when decimation runs. Output normals
+           are recomputed only when decimation runs.
+
+    The triangle budget is best-effort: topology protection can prevent reaching it.
+    If the selected meshes already fit the budget, nothing changes: polygons,
+    attributes, and normals stay as they are, even with ``preserve_attributes=False``.
+    Otherwise, meshes are triangulated and decimated, and normals are recomputed.
+
+    ``Quality`` considers meshes together to improve triangle-budget distribution
+    across the scene. ``Fast`` and ``Balanced`` simplify meshes independently for
+    faster processing. All presets use the same total triangle budget.
+
+    Attribute preservation is limited to supported floating-point vertex attributes
+    shared by the processed meshes, face attributes, and constant values. Vertex
+    attributes must use the same name, type, number of channels, and usage across
+    meshes. Reducing the triangle count may remove unsupported attributes, such as
+    indexed UVs and edge attributes.
+    Existing USD instancing limitations remain.
+
+    .. code-block:: python
+
+        from substance3d.api import mesh_processing
+
+        mesh_processing.decimate(
+            my_scene,
+            max_facets=50_000,
+            detail_preservation=mesh_processing.DecimationDetailPreservation.High,
+            performance=mesh_processing.DecimationPerformance.Quality,
+            preserve_attributes=True,
+        )
+
+    Use ``decimation_ratio=0.5`` instead of ``max_facets`` to keep about half of
+    the input triangles. ``preserve_topology`` and ``angle_threshold`` belong to
+    the deprecated implementation and are not accepted by this function. Use
+    ``decimate_v1()`` for scripts that need them.
+
+
+.. function:: decimate_v1(parent, *, max_facets=None, decimation_ratio=None, preserve_topology=None, angle_threshold=None)
+
+    Deprecated compatibility function using the original decimation implementation.
+    It is available regardless of the global compatibility setting and logs a
+    deprecation warning when called. Defaults below apply when options are omitted.
+
+    .. list-table::
+       :header-rows: 1
+
+       * - Parameter
+         - Default
+         - Description
+       * - ``max_facets``
+         - 10000
+         - Target maximum total triangle count across selected meshes after triangulation.
+       * - ``decimation_ratio``
+         - 0.0
+         - Fraction of the input triangles to keep after triangulation.
+           Values in [0.001, 0.999] override ``max_facets``.
+       * - ``preserve_topology``
+         - True
+         - Prevent topological changes such as disappearing connected components.
+       * - ``angle_threshold``
+         - 1e-8
+         - Collinearity cosine threshold.
+
+    To keep existing ``decimate()`` calls using the old signature and behavior, set
+    ``SBS3D_DEPRECATED_FEATURES=1`` before starting SSCA, or enable the global setting
+    before importing ``mesh_processing``:
+
+    .. code-block:: python
+
+        import substance3d.api
+
+        substance3d.api.DEPRECATED_FEATURES = True
+        from substance3d.api import mesh_processing
+
+        mesh_processing.decimate(my_scene, max_facets=50_000, decimation_ratio=0.5)
+
+    This setting switches ``decimate()`` to the deprecated implementation at import
+    time and enables a deprecation warning on each call. It also affects other SSCA
+    APIs that participate in the global deprecation system. Without the setting,
+    call ``mesh_processing.decimate_v1(...)`` explicitly for the old behavior.
 
 
 .. class:: RemeshOp
@@ -469,6 +577,7 @@ For example, call ``mesh_processing.decimate(target)`` rather than constructing 
 
 .. automodule:: substance3d.api.mesh_processing.command_execution
    :members:
+   :exclude-members: decimate, decimate_v1
    :show-inheritance:
    :member-order: bysource
 
